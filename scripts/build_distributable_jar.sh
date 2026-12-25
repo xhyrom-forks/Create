@@ -19,9 +19,7 @@ require_file() {
   fi
 }
 
-./gradlew --no-daemon clean remapJar -x test
-
-remap_jar="$(ls -1t build/libs/create-fabric-*.jar | head -n1)"
+remap_jar="$(ls -1t build/libs/create-fabric-*.jar | grep -v -- '-sources\.jar$' | head -n1)"
 dev_jar="$(ls -1t build/devlibs/create-fabric-*-dev.jar | head -n1)"
 
 require_file "$remap_jar" "remapped jar"

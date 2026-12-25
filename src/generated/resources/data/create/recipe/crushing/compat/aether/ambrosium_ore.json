@@ -10,27 +10,22 @@
   "type": "create:crushing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "aether:ambrosium_ore"
     }
   ],
   "processing_time": 150,
   "results": [
     {
-      "item": {
-        "id": "aether:ambrosium_shard"
-      }
+      "item": "aether:ambrosium_shard"
     },
     {
       "chance": 0.75,
-      "item": {
-        "id": "aether:ambrosium_shard"
-      }
+      "item": "aether:ambrosium_shard"
     },
     {
       "chance": 0.125,
-      "item": {
-        "id": "aether:holystone"
-      }
+      "item": "aether:holystone"
     },
     {
       "chance": 0.75,

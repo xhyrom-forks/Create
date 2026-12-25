@@ -10,6 +10,7 @@
   "type": "create:splashing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "atmospheric:red_arid_sand"
     }
   ],
@@ -23,9 +24,7 @@
     },
     {
       "chance": 0.05,
-      "item": {
-        "id": "atmospheric:aloe_kernels"
-      }
+      "item": "atmospheric:aloe_kernels"
     }
   ]
 }

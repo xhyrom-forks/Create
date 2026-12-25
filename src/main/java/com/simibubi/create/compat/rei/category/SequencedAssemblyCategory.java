@@ -38,6 +38,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public class SequencedAssemblyCategory extends CreateRecipeCategory<SequencedAssemblyRecipe> {
@@ -109,12 +110,12 @@ public class SequencedAssemblyCategory extends CreateRecipeCategory<SequencedAss
 
 			@Override
 			public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-				TooltipContext context = TooltipContext.of(new Point(mouseX, mouseY));
+				TooltipContext context = tooltipContext(new Point(mouseX, mouseY));
 				Point mouse = context.getPoint();
 				if (containsMouse(mouse)) {
 					for (Slot slot : Widgets.<Slot>walk(ingredients, listener -> listener instanceof Slot)) {
 						if (slot.containsMouse(mouse) && slot.isHighlightEnabled()) {
-							if (slot.getCurrentTooltip(TooltipContext.of(mouse)) != null) {
+							if (slot.getCurrentTooltip(tooltipContext(mouse)) != null) {
 								return;
 							}
 						}
@@ -143,6 +144,11 @@ public class SequencedAssemblyCategory extends CreateRecipeCategory<SequencedAss
 				return Tooltip.create(mouse, strings);
 			}
 		});
+	}
+
+	private static TooltipContext tooltipContext(Point point) {
+		net.minecraft.client.multiplayer.ClientLevel level = Minecraft.getInstance().level;
+		return TooltipContext.of(point, level == null ? Item.TooltipContext.EMPTY : Item.TooltipContext.of(level));
 	}
 
 	private ReiSequencedAssemblySubCategory getSubCategory(SequencedRecipe<?> sequencedRecipe) {

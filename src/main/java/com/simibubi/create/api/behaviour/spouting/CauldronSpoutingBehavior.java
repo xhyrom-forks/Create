@@ -3,6 +3,7 @@ package com.simibubi.create.api.behaviour.spouting;
 import com.simibubi.create.api.registry.SimpleRegistry;
 import com.simibubi.create.content.fluids.spout.SpoutBlockEntity;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -23,8 +24,8 @@ public enum CauldronSpoutingBehavior implements BlockSpoutingBehaviour {
 
 	public static final SimpleRegistry<Fluid, CauldronInfo> CAULDRON_INFO = Util.make(() -> {
 		SimpleRegistry<Fluid, CauldronInfo> registry = SimpleRegistry.create();
-		registry.register(Fluids.WATER, new CauldronInfo(250, Blocks.WATER_CAULDRON));
-		registry.register(Fluids.LAVA, new CauldronInfo(1000, Blocks.LAVA_CAULDRON));
+		registry.register(Fluids.WATER, new CauldronInfo((int) (FluidConstants.BUCKET / 4), Blocks.WATER_CAULDRON));
+		registry.register(Fluids.LAVA, new CauldronInfo((int) FluidConstants.BUCKET, Blocks.LAVA_CAULDRON));
 		return registry;
 	});
 

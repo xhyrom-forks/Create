@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "ic2:nugget_aluminium"
-      }
+      "item": "ic2:nugget_aluminium"
     }
   ]
 }

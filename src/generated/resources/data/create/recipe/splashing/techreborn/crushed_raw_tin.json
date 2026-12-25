@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "techreborn:tin_nugget"
-      }
+      "item": "techreborn:tin_nugget"
     }
   ]
 }

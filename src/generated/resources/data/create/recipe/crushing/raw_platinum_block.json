@@ -1,4 +1,13 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:storage_blocks/raw_platinum"
+      ]
+    }
+  ],
   "type": "create:crushing",
   "ingredients": [
     {
@@ -19,14 +28,6 @@
       "item": {
         "id": "create:experience_nugget"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:tags_populated",
-      "values": [
-        "c:storage_blocks/raw_platinum"
-      ]
     }
   ]
 }

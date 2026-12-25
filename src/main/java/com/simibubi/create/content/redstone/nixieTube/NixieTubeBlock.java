@@ -250,7 +250,7 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 			return;
 		withBlockEntityDo(worldIn, pos, be -> {
 			if (be.reactsToRedstone())
-				be.updateRedstoneStrength(getPower(worldIn, pos));
+				be.updateRedstoneStrength(worldIn.getBestNeighborSignal(pos));
 		});
 	}
 
@@ -258,15 +258,6 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 		BlockState state = world.getBlockState(pos.above(above ? 1 : -1));
 		return !state.getShape(world, pos)
 			.isEmpty();
-	}
-
-	private int getPower(Level worldIn, BlockPos pos) {
-		int power = 0;
-		for (Direction direction : Iterate.directions)
-			power = Math.max(worldIn.getSignal(pos.relative(direction), direction), power);
-		for (Direction direction : Iterate.directions)
-			power = Math.max(worldIn.getSignal(pos.relative(direction), Direction.UP), power);
-		return power;
 	}
 
 	@Override

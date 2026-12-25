@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "mythicmetals:silver_nugget"
-      }
+      "item": "mythicmetals:silver_nugget"
     }
   ]
 }

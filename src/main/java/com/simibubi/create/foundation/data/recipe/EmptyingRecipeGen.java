@@ -6,7 +6,6 @@ import com.simibubi.create.AllFluids;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllRecipeTypes;
 
-import io.github.tropheusj.milk.Milk;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Items;
@@ -31,24 +30,16 @@ public class EmptyingRecipeGen extends ProcessingRecipeGen {
 			.output(AllFluids.TEA.get(), FluidConstants.BOTTLE)
 			.output(Items.GLASS_BOTTLE)),
 
-		FD_MILK = create(Mods.FD.recipeId("milk_bottle"), b -> b.require(Mods.FD, "milk_bottle")
-			.output(Milk.FLOWING_MILK, FluidConstants.BOTTLE)
-			.output(Items.GLASS_BOTTLE)
-			.whenModLoaded(Mods.FD.getId())),
-
 		AM_LAVA = create(Mods.AM.recipeId("lava_bottle"), b -> b.require(Mods.AM, "lava_bottle")
 				.output(Items.GLASS_BOTTLE)
 				.output(Fluids.LAVA, FluidConstants.BOTTLE)
-				.whenModLoaded(Mods.AM.getId())),
+				.whenModLoaded(Mods.AM.getId()))
 
-		NEO_MILK = create(Mods.NEA.recipeId("milk_bottle"), b -> b.require(Mods.NEA, "milk_bottle")
-				.output(Milk.STILL_MILK, FluidConstants.BOTTLE)
-				.output(Items.GLASS_BOTTLE)
-				.whenModLoaded(Mods.NEA.getId()))
-
+		// Milk bottle emptying recipes require a fluid under the milk namespace; added dynamically when present.
+		// See AllFluids / mod integrations.
 	;
 
-	public EmptyingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+	public EmptyingRecipeGen(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
 

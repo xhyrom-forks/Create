@@ -58,7 +58,7 @@ public class ItemHelper {
 	}
 
 	public static void dropContents(Level world, BlockPos pos, Storage<ItemVariant> inv) {
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			for (StorageView<ItemVariant> view : inv.nonEmptyViews()) {
 				ItemStack stack = view.getResource().toStack((int) view.getAmount());
 				Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), stack);
@@ -114,7 +114,7 @@ public class ItemHelper {
 		float f = 0.0F;
 		int totalSlots = 0;
 
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			for (StorageView<ItemVariant> view : inv) {
 				long slotLimit = view.getCapacity();
 				if (slotLimit == 0) {
@@ -205,7 +205,7 @@ public class ItemHelper {
 		List<ItemVariant> otherTargets = null;
 
 		if (inv.supportsExtraction()) {
-			try (Transaction t = Transaction.openOuter()) {
+			try (Transaction t = TransferUtil.openTransaction()) {
 				for (StorageView<ItemVariant> view : inv.nonEmptyViews()) {
 					ItemVariant contained = view.getResource();
 					int maxStackSize = contained.getItem().getDefaultMaxStackSize();
@@ -250,7 +250,7 @@ public class ItemHelper {
 					// let's try a different target
 					if (otherTargets != null) {
 						t.abort();
-						try (Transaction nested = Transaction.openOuter()) {
+						try (Transaction nested = TransferUtil.openTransaction()) {
 							for (ItemVariant target : otherTargets) {
 								// try again, but now only match the existing matches we've found
 								ItemStack successfulExtraction = extract(inv, target::matches, mode, amount, simulate);
@@ -272,7 +272,7 @@ public class ItemHelper {
 		ItemStack extracting = ItemStack.EMPTY;
 		int maxExtractionCount = 64;
 
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			for (StorageView<ItemVariant> view : inv.nonEmptyViews()) {
 				ItemVariant var = view.getResource();
 				ItemStack stackInSlot = var.toStack();

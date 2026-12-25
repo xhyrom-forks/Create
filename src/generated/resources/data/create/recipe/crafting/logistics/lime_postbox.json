@@ -18,7 +18,7 @@
     "A"
   ],
   "result": {
+    "count": 1,
     "id": "create:lime_postbox"
-  },
-  "show_notification": true
+  }
 }

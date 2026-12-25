@@ -5,9 +5,9 @@
       "item": "create:blaze_cake_base"
     },
     {
+      "type": "fluid_stack",
       "amount": 27000,
-      "fluid": "minecraft:lava",
-      "type": "fluid_stack"
+      "fluid": "minecraft:lava"
     }
   ],
   "results": [

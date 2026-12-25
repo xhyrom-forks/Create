@@ -19,9 +19,9 @@
           "item": "create:unprocessed_obsidian_sheet"
         },
         {
+          "type": "fluid_stack",
           "amount": 40500,
-          "fluid": "minecraft:lava",
-          "type": "fluid_stack"
+          "fluid": "minecraft:lava"
         }
       ],
       "results": [

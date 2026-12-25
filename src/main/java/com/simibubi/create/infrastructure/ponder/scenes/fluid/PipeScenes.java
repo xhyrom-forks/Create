@@ -17,7 +17,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTank
 import com.simibubi.create.foundation.fluid.FluidHelper;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
-import io.github.tropheusj.milk.Milk;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
@@ -29,6 +28,10 @@ import net.createmod.ponder.api.scene.Selection;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.item.ItemStack;
@@ -500,8 +503,10 @@ public class PipeScenes {
 
 		scene.world().modifyBlockEntity(basinPos, BasinBlockEntity.class, be -> {
 			Storage<FluidVariant> ifh = be.getFluidStorage(null);
-			if (ifh != null)
-				TransferUtil.insert(ifh, new FluidStack(Milk.STILL_MILK, FluidConstants.BUCKET));
+			if (ifh != null) {
+				Fluid milk = BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath("milk", "milk"));
+				TransferUtil.insert(ifh, new FluidStack(milk != null ? milk : Fluids.WATER, FluidConstants.BUCKET));
+			}
 		});
 
 		scene.world().setBlock(util.grid().at(3, 1, 3), AllBlocks.FLUID_PIPE.get()

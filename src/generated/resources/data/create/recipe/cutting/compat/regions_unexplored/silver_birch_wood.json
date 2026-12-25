@@ -1,29 +1,23 @@
 {
-  "type": "create:cutting",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "regions_unexplored:silver_birch_wood"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "processing_time": 50,
-  "results": [
-    {
-      "item": {
-        "id": "minecraft:stripped_birch_wood"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "regions_unexplored"
       ]
+    }
+  ],
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "regions_unexplored:silver_birch_wood"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "item": "minecraft:stripped_birch_wood"
     }
   ]
 }

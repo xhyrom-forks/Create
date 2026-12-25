@@ -17,7 +17,7 @@
     "GPG"
   ],
   "result": {
+    "count": 1,
     "id": "create:goggles"
-  },
-  "show_notification": true
+  }
 }

@@ -13,16 +13,14 @@
       "item": "minecraft:glass_bottle"
     },
     {
+      "type": "fluid_tag",
       "amount": 27000,
-      "fluid_tag": "c:milk",
-      "type": "fluid_tag"
+      "fluid_tag": "c:milk"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "neapolitan:milk_bottle"
-      }
+      "item": "neapolitan:milk_bottle"
     }
   ]
 }

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.packager;
 
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -207,7 +208,7 @@ public class PackagerBlockEntity extends SmartBlockEntity implements SidedStorag
 			return availableItems;
 		}
 
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			for (StorageView<ItemVariant> view : targetInv.nonEmptyViews()) {
 				ItemVariant resource = view.getResource();
 				long amount = scanInputSlots ? view.getAmount() : view.extract(resource, view.getAmount(), t);
@@ -432,7 +433,7 @@ public class PackagerBlockEntity extends SmartBlockEntity implements SidedStorag
 				continuePacking = false;
 
 				for (StorageView<ItemVariant> view : targetInv.nonEmptyViews()) {
-					try (Transaction t = Transaction.openOuter()) {
+					try (Transaction t = TransferUtil.openTransaction()) {
 						ItemVariant resource = view.getResource();
 						boolean bulky = !resource.getItem().canFitInsideContainerItems();
 						if (bulky && anyItemPresent)

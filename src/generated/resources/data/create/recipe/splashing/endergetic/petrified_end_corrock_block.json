@@ -10,14 +10,13 @@
   "type": "create:splashing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "endergetic:end_corrock_block"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "endergetic:petrified_end_corrock_block"
-      }
+      "item": "endergetic:petrified_end_corrock_block"
     }
   ]
 }

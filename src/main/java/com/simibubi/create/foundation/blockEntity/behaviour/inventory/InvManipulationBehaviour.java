@@ -97,7 +97,7 @@ public class InvManipulationBehaviour extends CapManipulationBehaviourBase<ItemV
 		Storage<ItemVariant> inventory = hasInventory() ? getInventory() : null;
 		if (inventory == null)
 			return stack;
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			long inserted = inventory.insert(ItemVariant.of(stack), stack.getCount(), t);
 			if (!shouldSimulate) t.commit();
 			long remainder = stack.getCount() - inserted;

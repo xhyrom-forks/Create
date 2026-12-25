@@ -5,9 +5,9 @@
       "item": "minecraft:glass_bottle"
     },
     {
+      "type": "fluid_stack",
       "amount": 27000,
-      "fluid": "create:tea",
-      "type": "fluid_stack"
+      "fluid": "create:tea"
     }
   ],
   "results": [

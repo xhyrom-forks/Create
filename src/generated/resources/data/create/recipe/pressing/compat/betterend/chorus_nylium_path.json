@@ -10,14 +10,13 @@
   "type": "create:pressing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "betterend:chorus_nylium"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "betterend:chorus_nylium_path"
-      }
+      "item": "betterend:chorus_nylium_path"
     }
   ]
 }

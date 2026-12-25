@@ -25,7 +25,7 @@ public final class ItemHandlerHelper {
 	public static ItemStack insertItemStacked(SlottedStackStorage handler, ItemStack stack, boolean simulate) {
 		if (stack.isEmpty())
 			return ItemStack.EMPTY;
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			long inserted = handler.insert(ItemVariant.of(stack), stack.getCount(), t);
 			if (!simulate)
 				t.commit();

@@ -17,16 +17,12 @@
   "results": [
     {
       "count": 3,
-      "item": {
-        "id": "neapolitan:ice_cubes"
-      }
+      "item": "neapolitan:ice_cubes"
     },
     {
       "chance": 0.25,
       "count": 3,
-      "item": {
-        "id": "neapolitan:ice_cubes"
-      }
+      "item": "neapolitan:ice_cubes"
     }
   ]
 }

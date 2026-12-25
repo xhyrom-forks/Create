@@ -15,9 +15,7 @@
   ],
   "results": [
     {
-      "item": {
-        "id": "immersiveengineering:plate_aluminum"
-      }
+      "item": "immersiveengineering:plate_aluminum"
     }
   ]
 }

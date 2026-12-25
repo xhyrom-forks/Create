@@ -63,7 +63,7 @@ public class SequencedRecipe<T extends ProcessingRecipe<?>> {
 		if (getAsAssemblyRecipe().supportsAssembly()) {
 			Ingredient transit = Ingredient.of(parent.getTransitionalItem());
 			wrapped.getIngredients()
-				.set(0, transit);
+				.set(0, isFirst ? net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients.any(transit, parent.getIngredient()) : transit);
 		}
 	}
 }

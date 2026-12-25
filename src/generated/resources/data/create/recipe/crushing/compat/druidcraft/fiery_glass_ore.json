@@ -10,6 +10,7 @@
   "type": "create:crushing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "druidcraft:fiery_glass_ore"
     }
   ],
@@ -17,16 +18,12 @@
   "results": [
     {
       "count": 8,
-      "item": {
-        "id": "druidcraft:fiery_glass"
-      }
+      "item": "druidcraft:fiery_glass"
     },
     {
       "chance": 0.25,
       "count": 6,
-      "item": {
-        "id": "druidcraft:fiery_glass"
-      }
+      "item": "druidcraft:fiery_glass"
     },
     {
       "chance": 0.125,

@@ -16,9 +16,7 @@
   "processing_time": 50,
   "results": [
     {
-      "item": {
-        "id": "minecraft:light_blue_dye"
-      }
+      "item": "minecraft:light_blue_dye"
     }
   ]
 }

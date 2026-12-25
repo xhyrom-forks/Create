@@ -11,9 +11,9 @@
       "item": "minecraft:gravel"
     },
     {
+      "type": "fluid_stack",
       "amount": 8100,
-      "fluid": "minecraft:lava",
-      "type": "fluid_stack"
+      "fluid": "minecraft:lava"
     }
   ],
   "results": [

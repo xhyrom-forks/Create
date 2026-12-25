@@ -1,33 +1,27 @@
 {
-  "type": "create:mixing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "regions_unexplored:peat_dirt"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    },
-    {
-      "type": "fluid_stack",
-      "amount": 20250,
-      "fluid": "minecraft:water"
-    }
-  ],
-  "results": [
-    {
-      "item": {
-        "id": "regions_unexplored:peat_mud"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "regions_unexplored"
       ]
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "regions_unexplored:peat_dirt"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 27000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "item": "regions_unexplored:peat_mud"
     }
   ]
 }

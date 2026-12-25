@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "exnihilosequentia"
+      ]
+    }
+  ],
   "type": "create:crushing",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "exnihilosequentia:crushed_netherrack"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "exnihilosequentia:crushed_netherrack"
     }
   ],
   "processing_time": 100,
@@ -22,14 +26,6 @@
       "item": {
         "id": "create:cinder_flour"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "exnihilosequentia"
-      ]
     }
   ]
 }

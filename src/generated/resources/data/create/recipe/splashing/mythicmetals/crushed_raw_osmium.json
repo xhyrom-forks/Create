@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "mythicmetals:osmium_nugget"
-      }
+      "item": "mythicmetals:osmium_nugget"
     }
   ]
 }

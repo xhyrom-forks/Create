@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+
 public class PressingRecipeGen extends ProcessingRecipeGen {
 
 	GeneratedRecipe
@@ -130,7 +132,7 @@ public class PressingRecipeGen extends ProcessingRecipeGen {
 				.whenModLoaded(mod.getId()));
 	}
 
-	public PressingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+	public PressingRecipeGen(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
 

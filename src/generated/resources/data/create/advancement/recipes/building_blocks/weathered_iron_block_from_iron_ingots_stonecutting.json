@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "c:iron_ingots"
+            "items": "#c:iron_ingots"
           }
         ]
       },
@@ -20,8 +20,8 @@
   },
   "requirements": [
     [
-      "has_iron_ingots",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_iron_ingots"
     ]
   ],
   "rewards": {

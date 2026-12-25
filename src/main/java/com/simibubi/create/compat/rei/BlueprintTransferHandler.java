@@ -1,8 +1,9 @@
 package com.simibubi.create.compat.rei;
 
-import com.simibubi.create.AllPackets;
 import com.simibubi.create.content.equipment.blueprint.BlueprintAssignCompleteRecipePacket;
 import com.simibubi.create.content.equipment.blueprint.BlueprintScreen;
+
+import net.createmod.catnip.platform.CatnipServices;
 
 import me.shedaniel.rei.api.client.registry.transfer.TransferHandler;
 import me.shedaniel.rei.api.common.display.Display;
@@ -19,7 +20,7 @@ public class BlueprintTransferHandler implements TransferHandler {
 			if (d.getDisplayLocation().isPresent()) {
 				if (d.getCategoryIdentifier().toString().equals("minecraft:plugins/crafting")) {
 					if (context.isActuallyCrafting()) {
-						AllPackets.getChannel().sendToServer(new BlueprintAssignCompleteRecipePacket(d.getDisplayLocation().get()));
+						CatnipServices.NETWORK.sendToServer(new BlueprintAssignCompleteRecipePacket(d.getDisplayLocation().get()));
 						context.getMinecraft().setScreen(blueprint);
 					}
 					return Result.createSuccessful();

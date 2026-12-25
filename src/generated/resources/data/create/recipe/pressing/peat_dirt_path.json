@@ -10,14 +10,13 @@
   "type": "create:pressing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "regions_unexplored:peat_dirt"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "regions_unexplored:peat_dirt_path"
-      }
+      "item": "regions_unexplored:peat_dirt_path"
     }
   ]
 }

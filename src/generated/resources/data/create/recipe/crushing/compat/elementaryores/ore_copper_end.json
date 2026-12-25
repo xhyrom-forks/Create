@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "elementaryores"
+      ]
+    }
+  ],
   "type": "create:crushing",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "elementaryores:ore_copper_end"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "elementaryores:ore_copper_end"
     }
   ],
   "processing_time": 350,
@@ -35,14 +39,6 @@
       "item": {
         "id": "minecraft:end_stone"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "elementaryores"
-      ]
     }
   ]
 }

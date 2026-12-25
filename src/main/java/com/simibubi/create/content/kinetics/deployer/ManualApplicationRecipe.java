@@ -116,7 +116,10 @@ public class ManualApplicationRecipe extends ItemApplicationRecipe {
 	}
 
 	public static RecipeHolder<DeployerApplicationRecipe> asDeploying(RecipeHolder<?> recipe) {
-		ManualApplicationRecipe mar = (ManualApplicationRecipe) recipe.value();
+		return asDeploying((ManualApplicationRecipe) recipe.value());
+	}
+
+	public static RecipeHolder<DeployerApplicationRecipe> asDeploying(ManualApplicationRecipe mar) {
 		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(mar.id.getNamespace(), mar.id.getPath() + "_using_deployer");
 		ProcessingRecipeBuilder<DeployerApplicationRecipe> builder =
 			new ProcessingRecipeBuilder<>(DeployerApplicationRecipe::new, id)

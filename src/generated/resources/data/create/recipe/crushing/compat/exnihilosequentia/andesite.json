@@ -1,29 +1,23 @@
 {
-  "type": "create:crushing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "minecraft:andesite"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "processing_time": 350,
-  "results": [
-    {
-      "item": {
-        "id": "exnihilosequentia:crushed_andesite"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "exnihilosequentia"
       ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "minecraft:andesite"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "item": "exnihilosequentia:crushed_andesite"
     }
   ]
 }

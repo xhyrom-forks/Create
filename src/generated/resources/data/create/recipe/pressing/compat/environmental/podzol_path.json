@@ -15,9 +15,7 @@
   ],
   "results": [
     {
-      "item": {
-        "id": "environmental:podzol_path"
-      }
+      "item": "environmental:podzol_path"
     }
   ]
 }

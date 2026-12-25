@@ -1,5 +1,6 @@
 package com.simibubi.create.content.processing.basin;
 
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -91,7 +92,7 @@ public class BasinRecipe extends ProcessingRecipe<RecipeInput> {
 
 		NonNullList<ItemStack> consumedItems = NonNullList.create();
 
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			Ingredients:
 			for (Ingredient ingredient : ingredients) {
 				for (StorageView<ItemVariant> view : availableItems.nonEmptyViews()) {

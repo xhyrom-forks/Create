@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "thermal:silver_nugget"
-      }
+      "item": "thermal:silver_nugget"
     }
   ]
 }

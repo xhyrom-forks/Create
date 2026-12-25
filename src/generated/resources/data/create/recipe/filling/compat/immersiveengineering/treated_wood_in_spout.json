@@ -13,16 +13,14 @@
       "tag": "minecraft:planks"
     },
     {
-      "amount": 125,
-      "fluid_tag": "c:creosote",
-      "type": "fluid_tag"
+      "type": "fluid_tag",
+      "amount": 10125,
+      "fluid_tag": "c:creosote"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "immersiveengineering:treated_wood_horizontal"
-      }
+      "item": "immersiveengineering:treated_wood_horizontal"
     }
   ]
 }

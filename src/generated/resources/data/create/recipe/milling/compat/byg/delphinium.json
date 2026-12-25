@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "byg"
+      ]
+    }
+  ],
   "type": "create:milling",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "byg:delphinium"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "byg:delphinium"
     }
   ],
   "processing_time": 50,
@@ -23,14 +27,6 @@
       "item": {
         "id": "minecraft:blue_dye"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "byg"
-      ]
     }
   ]
 }

@@ -406,6 +406,31 @@ public class DeployerBlockEntity extends KineticBlockEntity implements SidedStor
 			.getNormal());
 	}
 
+	// Pre-1.20.5 item NBT used an uppercase byte "Count" instead of the modern int "count".
+	private static CompoundTag normalizeLegacyItemStack(CompoundTag tag) {
+		if (tag.contains("Count") && !tag.contains("count")) {
+			CompoundTag copy = tag.copy();
+			copy.putInt("count", copy.getInt("Count"));
+			copy.remove("Count");
+			return copy;
+		}
+		return tag;
+	}
+
+	private static ListTag normalizeLegacyItemList(ListTag list) {
+		if (list.isEmpty())
+			return list;
+		ListTag result = new ListTag();
+		for (int i = 0; i < list.size(); i++) {
+			if (list.get(i) instanceof CompoundTag entry) {
+				result.add(normalizeLegacyItemStack(entry));
+			} else {
+				result.add(list.get(i));
+			}
+		}
+		return result;
+	}
+
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		state = NBTHelper.readEnum(compound, "State", State.class);
@@ -415,10 +440,10 @@ public class DeployerBlockEntity extends KineticBlockEntity implements SidedStor
 		if (compound.contains("Owner"))
 			owner = compound.getUUID("Owner");
 
-		deferredInventoryList = compound.getList("Inventory", Tag.TAG_COMPOUND);
-		overflowItems = NBTHelper.readItemList(compound.getList("Overflow", Tag.TAG_COMPOUND), registries);
+		deferredInventoryList = normalizeLegacyItemList(compound.getList("Inventory", Tag.TAG_COMPOUND));
+		overflowItems = NBTHelper.readItemList(normalizeLegacyItemList(compound.getList("Overflow", Tag.TAG_COMPOUND)), registries);
 		if (compound.contains("HeldItem")) {
-			heldItem = ItemStack.parseOptional(registries, compound.getCompound("HeldItem"));
+			heldItem = ItemStack.parseOptional(registries, normalizeLegacyItemStack(compound.getCompound("HeldItem")));
 		}
 		super.read(compound, registries, clientPacket);
 

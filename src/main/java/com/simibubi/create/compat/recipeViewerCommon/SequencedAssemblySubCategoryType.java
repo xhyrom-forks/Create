@@ -2,32 +2,32 @@ package com.simibubi.create.compat.recipeViewerCommon;
 
 import java.util.function.Supplier;
 
-public record SequencedAssemblySubCategoryType(Supplier<Supplier<?>> jei,
-											   Supplier<Supplier<?>> rei,
-											   Supplier<Supplier<?>> emi) {
+import com.simibubi.create.compat.emi.EmiSequencedAssemblySubCategory;
+import com.simibubi.create.compat.jei.category.sequencedAssembly.JeiSequencedAssemblySubCategory;
+import com.simibubi.create.compat.rei.category.sequencedAssembly.ReiSequencedAssemblySubCategory;
 
-	private static Supplier<Supplier<?>> missingProvider() {
-		return () -> () -> null;
-	}
+public record SequencedAssemblySubCategoryType(Supplier<Supplier<JeiSequencedAssemblySubCategory>> jei,
+											   Supplier<Supplier<ReiSequencedAssemblySubCategory>> rei,
+											   Supplier<Supplier<EmiSequencedAssemblySubCategory>> emi) {
 
 	public static final SequencedAssemblySubCategoryType PRESSING = new SequencedAssemblySubCategoryType(
-		missingProvider(),
-		missingProvider(),
-		missingProvider()
+			() -> JeiSequencedAssemblySubCategory.AssemblyPressing::new,
+			() -> ReiSequencedAssemblySubCategory.AssemblyPressing::new,
+			() -> EmiSequencedAssemblySubCategory.AssemblyPressing::new
 	);
 	public static final SequencedAssemblySubCategoryType SPOUTING = new SequencedAssemblySubCategoryType(
-		missingProvider(),
-		missingProvider(),
-		missingProvider()
+			() -> JeiSequencedAssemblySubCategory.AssemblySpouting::new,
+			() -> ReiSequencedAssemblySubCategory.AssemblySpouting::new,
+			() -> EmiSequencedAssemblySubCategory.AssemblySpouting::new
 	);
 	public static final SequencedAssemblySubCategoryType DEPLOYING = new SequencedAssemblySubCategoryType(
-		missingProvider(),
-		missingProvider(),
-		missingProvider()
+			() -> JeiSequencedAssemblySubCategory.AssemblyDeploying::new,
+			() -> ReiSequencedAssemblySubCategory.AssemblyDeploying::new,
+			() -> EmiSequencedAssemblySubCategory.AssemblyDeploying::new
 	);
 	public static final SequencedAssemblySubCategoryType CUTTING = new SequencedAssemblySubCategoryType(
-		missingProvider(),
-		missingProvider(),
-		missingProvider()
+			() -> JeiSequencedAssemblySubCategory.AssemblyCutting::new,
+			() -> ReiSequencedAssemblySubCategory.AssemblyCutting::new,
+			() -> EmiSequencedAssemblySubCategory.AssemblyCutting::new
 	);
 }

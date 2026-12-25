@@ -15,9 +15,7 @@
   ],
   "results": [
     {
-      "item": {
-        "id": "environmental:mycelium_path"
-      }
+      "item": "environmental:mycelium_path"
     }
   ]
 }

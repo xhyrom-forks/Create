@@ -13,6 +13,7 @@
     "EnchantedCountIncreaseFunctionMixin",
     "EntityMixin",
     "LavaSwimmingMixin",
+    "LivingEntityVisibilityMixin",
     "MapItemSavedDataMixin",
     "MobMixin",
     "PlayerMixin",
@@ -53,12 +54,16 @@
     "fabric.EntityMixin",
     "fabric.MenuBuilderMixin",
     "fabric.PackRepositoryMixin",
-    "fabric.PonderDedicatedServerMixin",
     "fabric.ServerGamePacketListenerImplAccessor",
     "fabric.SortedArraySetAccessor",
     "fabric.TagAppenderAccessor",
     "fabric.infra.ServerPlayerGameModeMixin",
-    "fabric.infra.block.SignalGetterMixin"
+    "fabric.infra.block.SignalGetterMixin",
+    "SmithingTrimRecipeMixin",
+    "datafixer.ItemStackComponentizationFixMixin",
+    "fabric.datagen.RegistrateLootTableProviderMixin",
+    "fabric.datagen.LootTableProviderMixin",
+    "fabric.datagen.BlockLootSubProviderMixin"
   ],
   "client": [
     "accessor.AgeableListModelAccessor",
@@ -80,6 +85,7 @@
     "client.PlayerRendererMixin",
     "fabric.ClientTextTooltipAccessor",
     "fabric.GuiAccessor",
+    "client.MinecraftMixin",
     "fabric.debug.IModelBuilderSimpleEmitMixin",
     "fabric.LivingEntityRendererAccessor",
     "fabric.debug.CompositeModelGetQuadsWarningMixin",
@@ -89,7 +95,8 @@
     "fabric.debug.ObjModelMakeQuadMixin",
     "fabric.infra.GuiGraphicsMixin",
     "fabric.infra.MultiPlayerGameModeMixin",
-    "fabric.infra.block.ParticleEngineMixin"
+    "fabric.infra.block.ParticleEngineMixin",
+    "fabric.datagen.PortingLibElementBuilderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

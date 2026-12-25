@@ -1,30 +1,24 @@
 {
-  "type": "create:milling",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "byg:white_puffball_cap"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "processing_time": 150,
-  "results": [
-    {
-      "chance": 0.25,
-      "item": {
-        "id": "byg:white_puffball_spores"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "byg"
       ]
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "byg:white_puffball_cap"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "chance": 0.25,
+      "item": "byg:white_puffball_spores"
     }
   ]
 }

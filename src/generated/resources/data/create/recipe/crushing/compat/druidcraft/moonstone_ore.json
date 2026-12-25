@@ -10,6 +10,7 @@
   "type": "create:crushing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "druidcraft:moonstone_ore"
     }
   ],
@@ -17,15 +18,11 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "druidcraft:moonstone"
-      }
+      "item": "druidcraft:moonstone"
     },
     {
       "chance": 0.5,
-      "item": {
-        "id": "druidcraft:moonstone"
-      }
+      "item": "druidcraft:moonstone"
     },
     {
       "chance": 0.125,

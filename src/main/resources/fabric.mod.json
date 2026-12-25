@@ -31,6 +31,9 @@
     "fabric-gametest": [
       "com.simibubi.create.infrastructure.gametest.CreateGameTests"
     ],
+    "emi": [
+      "com.simibubi.create.compat.emi.CreateEmiPlugin"
+    ],
     "rei_client": [
       "com.simibubi.create.compat.rei.CreateREI"
     ],

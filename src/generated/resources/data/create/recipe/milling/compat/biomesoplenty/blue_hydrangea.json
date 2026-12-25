@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "biomesoplenty"
+      ]
+    }
+  ],
   "type": "create:milling",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "biomesoplenty:blue_hydrangea"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "biomesoplenty:blue_hydrangea"
     }
   ],
   "processing_time": 50,
@@ -31,14 +35,6 @@
       "item": {
         "id": "minecraft:light_blue_dye"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "biomesoplenty"
-      ]
     }
   ]
 }

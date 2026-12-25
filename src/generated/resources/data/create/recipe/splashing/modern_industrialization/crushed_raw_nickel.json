@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "modern_industrialization:nickel_nugget"
-      }
+      "item": "modern_industrialization:nickel_nugget"
     }
   ]
 }

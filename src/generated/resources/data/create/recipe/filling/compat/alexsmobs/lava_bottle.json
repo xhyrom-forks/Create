@@ -7,21 +7,20 @@
       ]
     }
   ],
-  "type": "create:emptying",
+  "type": "create:filling",
   "ingredients": [
     {
-      "item": "alexsmobs:lava_bottle"
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 27000,
+      "fluid": "minecraft:lava"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "minecraft:glass_bottle"
-      }
-    },
-    {
-      "amount": 27000,
-      "fluid": "minecraft:lava"
+      "item": "alexsmobs:lava_bottle"
     }
   ]
 }

@@ -6,9 +6,9 @@
       "tag": "minecraft:convertable_to_mud"
     },
     {
+      "type": "fluid_stack",
       "amount": 27000,
-      "fluid": "minecraft:water",
-      "type": "fluid_stack"
+      "fluid": "minecraft:water"
     }
   ],
   "results": [

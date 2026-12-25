@@ -5,14 +5,18 @@ import java.util.List;
 
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.data.recipe.Mods;
+import com.simibubi.create.foundation.data.recipe.RecipeOutputConditions;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
+import com.simibubi.create.foundation.recipe.ItemIdIngredient;
 import com.tterrag.registrate.util.DataIngredient;
 
 import net.createmod.catnip.data.Pair;
 
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -30,7 +34,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 	protected ResourceLocation recipeId;
 	protected ProcessingRecipeFactory<T> factory;
 	protected ProcessingRecipeParams params;
-	protected List<Object> recipeConditions;
+	protected List<ResourceCondition> recipeConditions;
 
 	public ProcessingRecipeBuilder(ProcessingRecipeFactory<T> factory, ResourceLocation recipeId) {
 		this.recipeId = recipeId;
@@ -109,7 +113,8 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(recipe.id.getNamespace(),
 				typeId.getPath() + "/" + recipe.id.getPath());
 
-		consumer.accept(id, recipe, null);
+		RecipeOutput conditionalOutput = RecipeOutputConditions.wrap(consumer, recipeConditions);
+		conditionalOutput.accept(id, recipe, null);
 	}
 
 	public static final long[] SUS_AMOUNTS = { 10, 250, 500, 1000 };
@@ -145,12 +150,11 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 	}
 
 	public ProcessingRecipeBuilder<T> require(Mods mod, String id) {
-		params.ingredients.add(DataIngredient.ingredient(null, mod.asResource(id)).toVanilla());
-		return this;
+		return require(mod.asResource(id));
 	}
 
 	public ProcessingRecipeBuilder<T> require(ResourceLocation ingredient) {
-		params.ingredients.add(DataIngredient.ingredient(null, ingredient).toVanilla());
+		params.ingredients.add(new ItemIdIngredient(ingredient).toVanilla());
 		return this;
 	}
 
@@ -229,14 +233,14 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 	//
 
 	public ProcessingRecipeBuilder<T> whenModLoaded(String modid) {
-		return this;
+		return withCondition(ResourceConditions.allModsLoaded(modid));
 	}
 
 	public ProcessingRecipeBuilder<T> whenModMissing(String modid) {
-		return this;
+		return withCondition(ResourceConditions.not(ResourceConditions.allModsLoaded(modid)));
 	}
 
-	public ProcessingRecipeBuilder<T> withCondition(Object condition) {
+	public ProcessingRecipeBuilder<T> withCondition(ResourceCondition condition) {
 		recipeConditions.add(condition);
 		return this;
 	}

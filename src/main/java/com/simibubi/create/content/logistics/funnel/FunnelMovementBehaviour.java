@@ -105,7 +105,7 @@ public class FunnelMovementBehaviour implements MovementBehaviour {
 		List<ItemEntity> items = world.getEntitiesOfClass(ItemEntity.class, new AABB(pos));
 		FilterItemStack filter = context.getFilterFromBE();
 
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			for (ItemEntity item : items) {
 				if (!item.isAlive())
 					continue;

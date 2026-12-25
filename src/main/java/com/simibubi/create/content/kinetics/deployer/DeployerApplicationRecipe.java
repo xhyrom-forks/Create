@@ -6,6 +6,7 @@ import java.util.Set;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.AllTags.AllItemTags;
+import com.simibubi.create.content.equipment.sandPaper.SandPaperPolishingRecipe;
 import com.simibubi.create.compat.recipeViewerCommon.SequencedAssemblySubCategoryType;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder.ProcessingRecipeParams;
@@ -48,6 +49,21 @@ public class DeployerApplicationRecipe extends ItemApplicationRecipe implements 
 						.get(0))
 						.require(AllItemTags.SANDPAPER.tag)
 						.output(sandpaperRecipe.value().getResultItem(Minecraft.getInstance().level.registryAccess()))
+						.build();
+
+		return new RecipeHolder<>(id, recipe);
+	}
+
+	public static RecipeHolder<DeployerApplicationRecipe> convert(SandPaperPolishingRecipe sandpaperRecipe) {
+		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+				sandpaperRecipe.id.getNamespace(),
+				sandpaperRecipe.id.getPath() + "_using_deployer"
+		);
+		DeployerApplicationRecipe recipe = new ProcessingRecipeBuilder<>(DeployerApplicationRecipe::new, id)
+				.require(sandpaperRecipe.getIngredients()
+						.get(0))
+						.require(AllItemTags.SANDPAPER.tag)
+						.output(sandpaperRecipe.getResultItem(Minecraft.getInstance().level.registryAccess()))
 						.build();
 
 		return new RecipeHolder<>(id, recipe);

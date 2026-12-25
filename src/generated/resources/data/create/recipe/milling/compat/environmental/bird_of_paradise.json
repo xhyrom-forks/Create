@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "environmental"
+      ]
+    }
+  ],
   "type": "create:milling",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "environmental:bird_of_paradise"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "environmental:bird_of_paradise"
     }
   ],
   "processing_time": 50,
@@ -29,14 +33,6 @@
       "item": {
         "id": "minecraft:red_dye"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "environmental"
-      ]
     }
   ]
 }

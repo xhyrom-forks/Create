@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "bewitchment:silver_nugget"
-      }
+      "item": "bewitchment:silver_nugget"
     }
   ]
 }

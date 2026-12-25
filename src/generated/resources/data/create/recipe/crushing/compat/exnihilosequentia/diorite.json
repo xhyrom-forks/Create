@@ -1,29 +1,23 @@
 {
-  "type": "create:crushing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "minecraft:diorite"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "processing_time": 350,
-  "results": [
-    {
-      "item": {
-        "id": "exnihilosequentia:crushed_diorite"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "exnihilosequentia"
       ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "minecraft:diorite"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "item": "exnihilosequentia:crushed_diorite"
     }
   ]
 }

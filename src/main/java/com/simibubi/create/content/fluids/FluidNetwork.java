@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids;
 
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -182,7 +183,7 @@ public class FluidNetwork {
 		}
 
 		long flowSpeed = transferSpeed;
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 
 			Storage<FluidVariant> handler = source;
 			if (handler == null)

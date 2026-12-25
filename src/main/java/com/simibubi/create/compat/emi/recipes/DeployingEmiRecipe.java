@@ -41,10 +41,10 @@ public class DeployingEmiRecipe extends CreateEmiRecipe<DeployerApplicationRecip
 	}
 
 	public static DeployingEmiRecipe fromSandpaper(SandPaperPolishingRecipe recipe) {
-		return new DeployingEmiRecipe(DeployerApplicationRecipe.convert(recipe));
+		return new DeployingEmiRecipe(DeployerApplicationRecipe.convert(recipe).value());
 	}
 
 	public static DeployingEmiRecipe fromItemApplication(ManualApplicationRecipe recipe) {
-		return new DeployingEmiRecipe(ManualApplicationRecipe.asDeploying(recipe));
+		return new DeployingEmiRecipe(ManualApplicationRecipe.asDeploying(recipe).value());
 	}
 }

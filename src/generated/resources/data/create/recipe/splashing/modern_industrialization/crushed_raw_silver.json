@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "modern_industrialization:silver_nugget"
-      }
+      "item": "modern_industrialization:silver_nugget"
     }
   ]
 }

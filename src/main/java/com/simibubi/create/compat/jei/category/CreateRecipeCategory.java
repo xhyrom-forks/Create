@@ -10,7 +10,6 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
-import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 
 import org.jetbrains.annotations.NotNull;
@@ -146,24 +145,19 @@ public abstract class CreateRecipeCategory<T extends Recipe<?>> implements IReci
 	// fabric: don't need potion tooltip stuff, handled by attribute handler
 
 	public static FluidStack fromJei(IJeiFluidIngredient jei) {
-		return new FluidStack(jei.getFluid(), jei.getAmount(), jei.getTag().orElse(null));
+		return new FluidStack(jei.getFluidVariant(), jei.getAmount());
 	}
 
 	public static IJeiFluidIngredient toJei(FluidStack stack) {
 		return new IJeiFluidIngredient() {
 			@Override
-			public Fluid getFluid() {
-				return stack.getFluid();
+			public net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant getFluidVariant() {
+				return stack.getVariant();
 			}
 
 			@Override
 			public long getAmount() {
 				return stack.getAmount();
-			}
-
-			@Override
-			public Optional<CompoundTag> getTag() {
-				return Optional.ofNullable(stack.getTag());
 			}
 		};
 	}

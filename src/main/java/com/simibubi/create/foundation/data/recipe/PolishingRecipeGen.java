@@ -8,6 +8,8 @@ import net.minecraft.data.PackOutput;
 
 import java.util.concurrent.CompletableFuture;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+
 public class PolishingRecipeGen extends ProcessingRecipeGen {
 
 	GeneratedRecipe
@@ -16,7 +18,7 @@ public class PolishingRecipeGen extends ProcessingRecipeGen {
 
 	;
 
-	public PolishingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+	public PolishingRecipeGen(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
 

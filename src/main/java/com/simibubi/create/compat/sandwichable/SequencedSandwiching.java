@@ -12,13 +12,17 @@ import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 import com.simibubi.create.content.kinetics.deployer.DeployerFakePlayer;
 
 import io.github.foundationgames.sandwichable.Sandwichable;
+import io.github.foundationgames.sandwichable.blocks.BlocksRegistry;
 import io.github.foundationgames.sandwichable.items.ItemsRegistry;
 import io.github.foundationgames.sandwichable.util.Sandwich;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 
 public class SequencedSandwiching {
@@ -93,7 +97,7 @@ public class SequencedSandwiching {
 			}
 			CompoundTag newTag = s.writeToNbt(new CompoundTag());
 			ItemStack newSandwich = sandwich.copy();
-			newSandwich.getOrCreateTag().put("BlockEntityTag", newTag);
+			BlockItem.setBlockEntityData(newSandwich, BlocksRegistry.SANDWICH_BLOCKENTITY, newTag);
 			return newSandwich;
 		} else if (Sandwichable.isBread(sandwich)) {
 			s = new Sandwich();
@@ -106,7 +110,7 @@ public class SequencedSandwiching {
 			}
 			CompoundTag newTag = s.writeToNbt(new CompoundTag());
 			ItemStack freshSandwich = ItemsRegistry.SANDWICH.getDefaultInstance();
-			freshSandwich.getOrCreateTag().put("BlockEntityTag", newTag);
+			BlockItem.setBlockEntityData(freshSandwich, BlocksRegistry.SANDWICH_BLOCKENTITY, newTag);
 			return freshSandwich;
 		}
 		return ItemStack.EMPTY;
@@ -115,9 +119,9 @@ public class SequencedSandwiching {
 	@Nullable
 	public static Sandwich sandwichFromStack(ItemStack stack) {
 		if (stack.is(ItemsRegistry.SANDWICH)) {
-			CompoundTag tag = stack.getTag();
-			if (tag != null && tag.contains("BlockEntityTag")) {
-				tag = tag.getCompound("BlockEntityTag");
+			CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
+			if (data != null) {
+				CompoundTag tag = data.copyTag();
 				Sandwich s = new Sandwich();
 				s.addFromNbt(tag);
 				return s;

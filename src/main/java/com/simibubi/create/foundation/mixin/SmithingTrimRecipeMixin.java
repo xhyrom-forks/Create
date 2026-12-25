@@ -1,13 +1,13 @@
 package com.simibubi.create.foundation.mixin;
 
+import java.util.Arrays;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import com.simibubi.create.AllTags.AllItemTags;
-
-import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.SmithingTrimRecipe;
@@ -19,6 +19,8 @@ public class SmithingTrimRecipeMixin {
 
 	@ModifyVariable(method = "<init>", at = @At("CTOR_HEAD"), argsOnly = true, ordinal = 1)
 	private Ingredient create$preventTrimmingDivingArmor(Ingredient base) {
-		return new DifferenceIngredient(base, NON_TRIMMABLE_ARMOR).toVanilla();
+		// Fabric equivalent of NeoForge's DifferenceIngredient: keep only armor that is not diving armor
+		return Ingredient.of(Arrays.stream(base.getItems())
+			.filter(stack -> !NON_TRIMMABLE_ARMOR.test(stack)));
 	}
 }

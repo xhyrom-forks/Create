@@ -1,29 +1,23 @@
 {
-  "type": "create:crushing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "immersiveengineering:slag"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "processing_time": 200,
-  "results": [
-    {
-      "item": {
-        "id": "immersiveengineering:slag_gravel"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "immersiveengineering"
       ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "immersiveengineering:slag"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "item": "immersiveengineering:slag_gravel"
     }
   ]
 }

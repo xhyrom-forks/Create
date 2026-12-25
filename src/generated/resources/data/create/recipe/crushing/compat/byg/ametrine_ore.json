@@ -17,15 +17,11 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "byg:ametrine_gems"
-      }
+      "item": "byg:ametrine_gems"
     },
     {
       "chance": 0.25,
-      "item": {
-        "id": "byg:ametrine_gems"
-      }
+      "item": "byg:ametrine_gems"
     },
     {
       "chance": 0.75,
@@ -35,9 +31,7 @@
     },
     {
       "chance": 0.125,
-      "item": {
-        "id": "byg:cobbled_ether_stone"
-      }
+      "item": "byg:cobbled_ether_stone"
     }
   ]
 }

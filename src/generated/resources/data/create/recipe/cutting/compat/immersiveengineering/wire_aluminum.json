@@ -17,9 +17,7 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "immersiveengineering:wire_aluminum"
-      }
+      "item": "immersiveengineering:wire_aluminum"
     }
   ]
 }

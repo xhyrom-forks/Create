@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.packager;
 
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -118,12 +119,12 @@ public class PackagerBlock extends WrenchableDirectionalBlock implements IBE<Pac
 						if (level.isClientSide())
 							return ItemInteractionResult.SUCCESS;
 						boolean canUnwrap;
-						try (Transaction simulation = Transaction.openOuter()) {
+						try (Transaction simulation = TransferUtil.openTransaction()) {
 							canUnwrap = be.unwrapBox(stack.copy(), simulation);
 						}
 						if (!canUnwrap)
 							return ItemInteractionResult.SUCCESS;
-						try (Transaction tx = Transaction.openOuter()) {
+						try (Transaction tx = TransferUtil.openTransaction()) {
 							if (!be.unwrapBox(stack.copy(), tx))
 								return ItemInteractionResult.SUCCESS;
 							tx.commit();

@@ -211,8 +211,10 @@ public class ThresholdSwitchBlockEntity extends SmartBlockEntity {
 				// Fluid inventory
 				Storage<FluidVariant> tank = observedTank.getInventory();
 				for (StorageView<FluidVariant> view : tank) {
-					long space = view.getCapacity();
-					long count = view.getAmount();
+					// Fabric's transfer API reports fluid amounts in droplets (1 mB = 81 droplets),
+					// while threshold values are stored and configured in millibuckets.
+					int space = (int) (view.getCapacity() / 81);
+					int count = (int) (view.getAmount() / 81);
 					if (space == 0)
 						continue;
 

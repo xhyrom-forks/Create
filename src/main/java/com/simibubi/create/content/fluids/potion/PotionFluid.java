@@ -6,10 +6,14 @@ import net.createmod.catnip.lang.Lang;
 import org.jetbrains.annotations.NotNull;
 
 import com.mojang.serialization.Codec;
+import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllFluids;
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import com.simibubi.create.content.fluids.VirtualFluid;
 
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -31,10 +35,18 @@ public class PotionFluid extends VirtualFluid {
 	}
 
 	public static FluidStack of(long amount, PotionContents potionContents, BottleType bottleType) {
-		return new FluidStack(AllFluids.POTION.get().getSource(), amount);
+		FluidStack fluidStack = new FluidStack(AllFluids.POTION.get().getSource(), amount);
+		addPotionToFluidStack(fluidStack, potionContents);
+		fluidStack.set(AllDataComponents.POTION_FLUID_BOTTLE_TYPE, bottleType);
+		return fluidStack;
 	}
 
 	public static FluidStack addPotionToFluidStack(FluidStack fs, PotionContents potionContents) {
+		if (potionContents == PotionContents.EMPTY) {
+			fs.remove(DataComponents.POTION_CONTENTS);
+			return fs;
+		}
+		fs.set(DataComponents.POTION_CONTENTS, potionContents);
 		return fs;
 	}
 

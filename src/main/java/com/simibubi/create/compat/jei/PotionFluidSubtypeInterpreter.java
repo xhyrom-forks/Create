@@ -26,7 +26,7 @@ public class PotionFluidSubtypeInterpreter implements ISubtypeInterpreter<IJeiFl
 			return null;
 
 		PotionContents contents = ingredient.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-		String potionTypeString = ingredient.getDescriptionId();
+		String potionTypeString = ingredient.getHoverName().getString();
 		String bottleType = ingredient.getOrDefault(AllDataComponents.POTION_FLUID_BOTTLE_TYPE, BottleType.REGULAR).name();
 
 		StringBuilder stringBuilder = new StringBuilder(potionTypeString);

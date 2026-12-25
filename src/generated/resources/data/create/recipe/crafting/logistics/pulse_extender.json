@@ -21,7 +21,7 @@
     "SSS"
   ],
   "result": {
+    "count": 1,
     "id": "create:pulse_extender"
-  },
-  "show_notification": true
+  }
 }

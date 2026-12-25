@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "mythicmetals:tin_nugget"
-      }
+      "item": "mythicmetals:tin_nugget"
     }
   ]
 }

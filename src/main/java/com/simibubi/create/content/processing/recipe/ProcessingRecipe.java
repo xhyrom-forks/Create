@@ -66,6 +66,10 @@ public abstract class ProcessingRecipe<T extends RecipeInput> implements Recipe<
 		validate(typeInfo.getId());
 	}
 
+	public ResourceLocation getId() {
+		return id;
+	}
+
 	// Recipe type options:
 
 	protected abstract int getMaxInputCount();

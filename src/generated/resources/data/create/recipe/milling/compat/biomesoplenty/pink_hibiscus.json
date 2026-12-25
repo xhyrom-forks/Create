@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "biomesoplenty"
+      ]
+    }
+  ],
   "type": "create:milling",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "biomesoplenty:pink_hibiscus"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "biomesoplenty:pink_hibiscus"
     }
   ],
   "processing_time": 50,
@@ -29,14 +33,6 @@
       "item": {
         "id": "minecraft:green_dye"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "biomesoplenty"
-      ]
     }
   ]
 }

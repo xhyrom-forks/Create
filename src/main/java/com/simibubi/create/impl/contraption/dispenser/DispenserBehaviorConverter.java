@@ -6,6 +6,7 @@ import com.simibubi.create.AllTags.AllItemTags;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.contraption.dispenser.DefaultMountedDispenseBehavior;
 import com.simibubi.create.api.contraption.dispenser.MountedDispenseBehavior;
+import com.simibubi.create.api.contraption.dispenser.MountedProjectileDispenseBehavior;
 import com.simibubi.create.api.registry.SimpleRegistry;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.foundation.mixin.accessor.DispenserBlockAccessor;
@@ -15,6 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -47,6 +49,9 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
 		// if the item is explicitly blocked from having its behavior wrapped, ignore it
 		if (AllItemTags.DISPENSE_BEHAVIOR_WRAP_BLACKLIST.matches(item))
 			return null;
+
+		if (vanilla instanceof ProjectileDispenseBehavior projectile)
+			return MountedProjectileDispenseBehavior.of(projectile);
 
 		// other behaviors are more dangerous due to BlockSource providing a BlockEntity, which contraptions can't do.
 		// wrap in a fallback that will watch for errors.

@@ -18,7 +18,7 @@
     "SSS"
   ],
   "result": {
+    "count": 1,
     "id": "create:powered_toggle_latch"
-  },
-  "show_notification": true
+  }
 }

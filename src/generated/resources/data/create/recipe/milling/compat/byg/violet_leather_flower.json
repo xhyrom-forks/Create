@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "byg"
+      ]
+    }
+  ],
   "type": "create:milling",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "byg:violet_leather_flower"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "byg:violet_leather_flower"
     }
   ],
   "processing_time": 50,
@@ -23,14 +27,6 @@
       "item": {
         "id": "minecraft:green_dye"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "byg"
-      ]
     }
   ]
 }

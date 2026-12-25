@@ -10,14 +10,13 @@
   "type": "create:pressing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "betterend:shadow_grass"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "betterend:shadow_grass_path"
-      }
+      "item": "betterend:shadow_grass_path"
     }
   ]
 }

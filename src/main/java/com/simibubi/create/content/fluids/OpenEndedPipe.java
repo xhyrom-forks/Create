@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids;
 
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
 
 import com.simibubi.create.AllFluids;
@@ -254,10 +255,10 @@ public class OpenEndedPipe extends FlowSource {
 			}
 
 			FluidStack containedFluidStack = getFluid();
-			boolean hasBlockState = FluidHelper.hasBlockState(containedFluidStack.getFluid());
+			boolean hasBlockState = FluidHelper.hasBlockState(resource.getFluid());
 
-				if (!containedFluidStack.isEmpty() && !containedFluidStack.getVariant().equals(resource))
-					setFluid(FluidStack.EMPTY);
+			if (!containedFluidStack.isEmpty() && !containedFluidStack.getVariant().equals(resource))
+				setFluid(FluidStack.EMPTY);
 			if (wasPulling)
 				wasPulling = false;
 
@@ -274,8 +275,8 @@ public class OpenEndedPipe extends FlowSource {
 				effectHandler.apply(world, aoe, exposed);
 			}
 
-			if (getFluidAmount() == FluidConstants.BUCKET || !hasBlockState)
-				if (provideFluidToSpace(containedFluidStack, transaction))
+			if (getFluidAmount() >= FluidConstants.BUCKET || !hasBlockState)
+				if (provideFluidToSpace(getFluid(), transaction))
 					setFluid(FluidStack.EMPTY);
 			return fill;
 		}
@@ -326,7 +327,7 @@ public class OpenEndedPipe extends FlowSource {
 		@Override
 		public FluidVariant getResource() {
 			if (!super.isResourceBlank()) return super.getResource();
-			try (Transaction t = Transaction.openOuter()) {
+			try (Transaction t = TransferUtil.openTransaction()) {
 				FluidStack stack = removeFluidFromSpace(t);
 				return stack.getVariant();
 			}

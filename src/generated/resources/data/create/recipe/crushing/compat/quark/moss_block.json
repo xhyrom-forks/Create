@@ -17,15 +17,11 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "quark:moss_paste"
-      }
+      "item": "quark:moss_paste"
     },
     {
       "chance": 0.1,
-      "item": {
-        "id": "quark:moss_paste"
-      }
+      "item": "quark:moss_paste"
     }
   ]
 }

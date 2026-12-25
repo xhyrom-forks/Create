@@ -10,14 +10,13 @@
   "type": "create:pressing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "betterend:cave_moss"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "betterend:cave_moss_path"
-      }
+      "item": "betterend:cave_moss_path"
     }
   ]
 }

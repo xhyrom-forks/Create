@@ -8,6 +8,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.simibubi.create.content.kinetics.deployer.DeployerFakePlayer;
 import com.simibubi.create.foundation.mixin.accessor.UseOnContextAccessor;
 
+import com.simibubi.create.content.contraptions.glue.SuperGlueHandler;
+import com.simibubi.create.content.equipment.extendoGrip.ExtendoGripItem;
+import com.simibubi.create.content.equipment.symmetryWand.SymmetryHandler;
+
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -21,5 +26,19 @@ public class BlockItemMixin {
 		if (!state.canBeReplaced() && pContext.getPlayer() instanceof DeployerFakePlayer) {
 			cir.setReturnValue(InteractionResult.PASS);
 		}
+	}
+
+	@Inject(method = "place", at = @At("RETURN"))
+	private void create$afterBlockPlaced(BlockPlaceContext context, CallbackInfoReturnable<InteractionResult> cir) {
+		InteractionResult result = cir.getReturnValue();
+		if (result == null || !result.consumesAction())
+			return;
+		BlockPos pos = context.getClickedPos();
+		BlockState placed = context.getLevel().getBlockState(pos);
+		if (placed.isAir())
+			return;
+		SuperGlueHandler.glueListensForBlockPlacement(context, pos, placed);
+		SymmetryHandler.onBlockPlaced(context, pos, placed);
+		ExtendoGripItem.consumeDurabilityOnPlace(context, pos, placed);
 	}
 }

@@ -17,9 +17,7 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "immersiveengineering:wire_electrum"
-      }
+      "item": "immersiveengineering:wire_electrum"
     }
   ]
 }

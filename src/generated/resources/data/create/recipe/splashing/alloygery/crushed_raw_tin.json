@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "alloygery:tin_nugget"
-      }
+      "item": "alloygery:tin_nugget"
     }
   ]
 }

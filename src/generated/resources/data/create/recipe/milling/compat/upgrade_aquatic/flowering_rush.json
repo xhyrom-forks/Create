@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "upgrade_aquatic"
+      ]
+    }
+  ],
   "type": "create:milling",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "upgrade_aquatic:flowering_rush"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "upgrade_aquatic:flowering_rush"
     }
   ],
   "processing_time": 50,
@@ -24,14 +28,6 @@
       "item": {
         "id": "minecraft:pink_dye"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "upgrade_aquatic"
-      ]
     }
   ]
 }

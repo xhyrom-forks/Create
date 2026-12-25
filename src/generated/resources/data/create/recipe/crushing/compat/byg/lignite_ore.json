@@ -17,16 +17,12 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "byg:lignite"
-      }
+      "item": "byg:lignite"
     },
     {
       "chance": 0.5,
       "count": 2,
-      "item": {
-        "id": "byg:lignite"
-      }
+      "item": "byg:lignite"
     },
     {
       "chance": 0.75,
@@ -36,9 +32,7 @@
     },
     {
       "chance": 0.125,
-      "item": {
-        "id": "byg:cobbled_ether_stone"
-      }
+      "item": "byg:cobbled_ether_stone"
     }
   ]
 }

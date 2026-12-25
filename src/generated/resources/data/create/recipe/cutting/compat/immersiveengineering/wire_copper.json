@@ -17,9 +17,7 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "immersiveengineering:wire_copper"
-      }
+      "item": "immersiveengineering:wire_copper"
     }
   ]
 }

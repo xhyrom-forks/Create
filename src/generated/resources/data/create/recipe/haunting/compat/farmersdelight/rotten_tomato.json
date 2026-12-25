@@ -10,14 +10,13 @@
   "type": "create:haunting",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "farmersdelight:tomato"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "farmersdelight:rotten_tomato"
-      }
+      "item": "farmersdelight:rotten_tomato"
     }
   ]
 }

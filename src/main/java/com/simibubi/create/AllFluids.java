@@ -16,22 +16,28 @@ import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import com.tterrag.registrate.fabric.SimpleFlowableFluid;
+import com.tterrag.registrate.fabric.SimpleFlowableFluid.Properties;
 import com.tterrag.registrate.util.entry.FluidEntry;
 
 import io.github.fabricators_of_create.porting_lib.tags.Tags;
 
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.FluidState;
 
 import net.fabricmc.api.EnvType;
@@ -58,6 +64,30 @@ public class AllFluids {
 	// Fabric: since a honey block is 4 bottles, we can't use the default 1/3 (27000)
 	// we can't make a block take 108000, since then it can't fit in the basin
 	public static final long HONEY_BOTTLE_AMOUNT = FluidConstants.BLOCK / 4;
+
+	// Fabric: vanilla has no milk fluid, so provide a minimal virtual fluid when no other mod has registered one.
+	public static Fluid MILK;
+	public static Fluid FLOWING_MILK;
+
+	static {
+		ResourceLocation milkId = ResourceLocation.withDefaultNamespace("milk");
+		Fluid existing = BuiltInRegistries.FLUID.get(milkId);
+		if (existing != null && existing != Fluids.EMPTY) {
+			MILK = existing;
+			FLOWING_MILK = existing instanceof net.minecraft.world.level.material.FlowingFluid flowing ? flowing.getFlowing() : existing;
+		} else {
+			Properties properties = new Properties(() -> MILK, () -> FLOWING_MILK);
+			FLOWING_MILK = Registry.register(BuiltInRegistries.FLUID,
+				ResourceLocation.withDefaultNamespace("flowing_milk"), VirtualFluid.createFlowing(properties));
+			MILK = Registry.register(BuiltInRegistries.FLUID, milkId, VirtualFluid.createSource(properties));
+			FluidStorage.combinedItemApiProvider(Items.MILK_BUCKET).register(context ->
+				new FullItemFluidStorage(context, bucket -> ItemVariant.of(Items.BUCKET),
+					TransferUtil.fluidVariantOf(MILK), FluidConstants.BUCKET));
+			FluidStorage.combinedItemApiProvider(Items.BUCKET).register(context ->
+				new EmptyItemFluidStorage(context, bucket -> ItemVariant.of(Items.MILK_BUCKET),
+					MILK, FluidConstants.BUCKET));
+		}
+	}
 
 	// fabric: various Attributes/Types replaced with corresponding handlers
 

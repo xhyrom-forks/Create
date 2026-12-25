@@ -20,7 +20,7 @@
     "SSS"
   ],
   "result": {
+    "count": 1,
     "id": "create:pulse_timer"
-  },
-  "show_notification": true
+  }
 }

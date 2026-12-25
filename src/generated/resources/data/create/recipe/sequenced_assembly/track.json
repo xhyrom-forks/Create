@@ -20,7 +20,7 @@
         },
         [
           {
-            "tag": "c:iron_nuggets"
+            "tag": "c:nuggets/iron"
           },
           {
             "tag": "c:zinc_nuggets"
@@ -43,7 +43,7 @@
         },
         [
           {
-            "tag": "c:iron_nuggets"
+            "tag": "c:nuggets/iron"
           },
           {
             "tag": "c:zinc_nuggets"

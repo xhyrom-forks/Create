@@ -1,28 +1,28 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "silentgems"
+      ]
+    }
+  ],
   "type": "create:crushing",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "silentgems:iolite_ore"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "silentgems:iolite_ore"
     }
   ],
   "processing_time": 350,
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "silentgems:iolite"
-      }
+      "item": "silentgems:iolite"
     },
     {
       "chance": 0.25,
-      "item": {
-        "id": "silentgems:iolite"
-      }
+      "item": "silentgems:iolite"
     },
     {
       "chance": 0.75,
@@ -35,14 +35,6 @@
       "item": {
         "id": "minecraft:netherrack"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "silentgems"
-      ]
     }
   ]
 }

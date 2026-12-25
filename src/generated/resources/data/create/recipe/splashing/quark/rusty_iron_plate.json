@@ -1,28 +1,22 @@
 {
-  "type": "create:splashing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "quark:iron_plate"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "results": [
-    {
-      "item": {
-        "id": "quark:rusty_iron_plate"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "quark"
       ]
+    }
+  ],
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "quark:iron_plate"
+    }
+  ],
+  "results": [
+    {
+      "item": "quark:rusty_iron_plate"
     }
   ]
 }

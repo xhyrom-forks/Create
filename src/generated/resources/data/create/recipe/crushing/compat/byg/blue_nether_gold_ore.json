@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "byg"
+      ]
+    }
+  ],
   "type": "create:crushing",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "byg:blue_nether_gold_ore"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "byg:blue_nether_gold_ore"
     }
   ],
   "processing_time": 350,
@@ -26,17 +30,7 @@
     },
     {
       "chance": 0.125,
-      "item": {
-        "id": "byg:blue_netherrack"
-      }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "byg"
-      ]
+      "item": "byg:blue_netherrack"
     }
   ]
 }

@@ -411,7 +411,7 @@ public class DepotBehaviour extends BlockEntityBehaviour {
 		transportedStack.insertedFrom = side;
 		transportedStack.prevSideOffset = transportedStack.sideOffset;
 		transportedStack.prevBeltPosition = transportedStack.beltPosition;
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			snapshotParticipant.updateSnapshots(t);
 			ItemStack remainder = insert(transportedStack, t);
 			if (remainder.getCount() != size)
@@ -447,7 +447,7 @@ public class DepotBehaviour extends BlockEntityBehaviour {
 				setCenteredHeldItem(added);
 				continue;
 			}
-			try (Transaction t = Transaction.openOuter()) {
+			try (Transaction t = TransferUtil.openTransaction()) {
 				long inserted = processingOutputBuffer.insert(ItemVariant.of(added.stack), added.stack.getCount(), t);
 				t.commit();
 				ItemStack remainder = added.stack.copy();

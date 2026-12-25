@@ -18,9 +18,7 @@
     {
       "chance": 0.8,
       "count": 4,
-      "item": {
-        "id": "galosphere:allurite_shard"
-      }
+      "item": "galosphere:allurite_shard"
     }
   ]
 }

@@ -81,7 +81,7 @@ public class GenericItemEmptying {
 
 			return Pair.of(resultingFluid, resultingItem);
 		}
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			resultingFluid = TransferUtil.extractAnyFluid(tank, FluidConstants.BUCKET, t);
 			int amount = ctx.getItemVariant().isBlank() ? 0 : (int) ctx.getAmount(); // GH#1622
 			resultingItem = ctx.getItemVariant().toStack(amount);

@@ -5,9 +5,9 @@
       "item": "minecraft:dirt"
     },
     {
+      "type": "fluid_stack",
       "amount": 40500,
-      "fluid": "minecraft:water",
-      "type": "fluid_stack"
+      "fluid": "minecraft:water"
     }
   ],
   "results": [

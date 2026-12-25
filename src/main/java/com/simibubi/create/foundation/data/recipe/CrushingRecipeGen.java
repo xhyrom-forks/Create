@@ -36,7 +36,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.resource.conditions.v1.DefaultResourceConditions;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 
 import io.github.fabricators_of_create.porting_lib.tags.Tags;
 
@@ -476,11 +476,11 @@ public class CrushingRecipeGen extends ProcessingRecipeGen {
 
 	protected GeneratedRecipe moddedOre(CompatMetals metal, Supplier<ItemLike> result) {
 		String name = metal.getName();
+		TagKey<Item> tag = AllTags.commonItemTag("ores/" + name);
 		return create(name + "_ore", b -> {
-			String suffix = "_ores";
 			return b.duration(400)
-				.withCondition(new NotCondition(new TagEmptyCondition("c", prefix + name)))
-				.require(AllTags.commonItemTag(prefix + name))
+				.withCondition(ResourceConditions.tagsPopulated(tag))
+				.require(tag)
 				.output(result.get(), 1)
 				.output(.75f, result.get(), 1)
 				.output(.75f, AllItems.EXP_NUGGET.get());
@@ -515,12 +515,12 @@ public class CrushingRecipeGen extends ProcessingRecipeGen {
 
 	protected GeneratedRecipe moddedRawOre(CompatMetals metal, Supplier<ItemLike> result, boolean block) {
 		String name = metal.getName();
+		TagKey<Item> material = AllTags.commonItemTag(block ? "storage_blocks/raw_" + name : "raw_materials/" + name);
 		return create("raw_" + name + (block ? "_block" : ""), b -> {
 			int amount = block ? 9 : 1;
-			String tagPath = block ? "raw_" + name + "_blocks" : "raw_" + name;
 			return b.duration(400)
-				.withCondition(new NotCondition(new TagEmptyCondition("c", tagPath)))
-				.require(AllTags.commonItemTag(tagPath))
+				.withCondition(ResourceConditions.tagsPopulated(material))
+				.require(material)
 				.output(result.get(), amount)
 				.output(.75f, AllItems.EXP_NUGGET.get(), amount);
 		});
@@ -623,7 +623,7 @@ public class CrushingRecipeGen extends ProcessingRecipeGen {
 		return null;
 	}
 
-	public CrushingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+	public CrushingRecipeGen(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
 

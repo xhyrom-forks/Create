@@ -103,9 +103,7 @@ public class CreateClient implements ClientModInitializer {
 		AllPartialModels.init();
 
 
-		//AllPonderTags.register();
-		//PonderIndex.register();
-		// Ponder integration is temporarily disabled during the 1.21.1 Fabric port.
+		PonderIndex.addPlugin(new com.simibubi.create.foundation.ponder.CreatePonderPlugin());
 
 		setupConfigUIBackground();
 

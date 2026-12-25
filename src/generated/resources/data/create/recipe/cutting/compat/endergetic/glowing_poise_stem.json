@@ -1,29 +1,23 @@
 {
-  "type": "create:cutting",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "endergetic:glowing_poise_stem"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "processing_time": 50,
-  "results": [
-    {
-      "item": {
-        "id": "endergetic:stripped_poise_stem"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "endergetic"
       ]
+    }
+  ],
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "endergetic:glowing_poise_stem"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "item": "endergetic:stripped_poise_stem"
     }
   ]
 }

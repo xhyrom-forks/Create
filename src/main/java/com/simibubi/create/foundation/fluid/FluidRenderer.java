@@ -7,7 +7,9 @@ import com.mojang.math.Axis;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.data.Iterate;
-import net.createmod.catnip.render.BasicFluidRenderer;
+import static net.createmod.catnip.render.FluidRenderHelper.getFluidBuilder;
+import static net.createmod.catnip.render.FluidRenderHelper.renderStillTiledFace;
+import static net.createmod.catnip.render.FluidRenderHelper.renderTiledFace;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
@@ -30,7 +32,7 @@ import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import org.jetbrains.annotations.Nullable;
 
 @Environment(EnvType.CLIENT)
-public class FluidRenderer extends BasicFluidRenderer {
+public class FluidRenderer {
 
 	public static void renderFluidStream(FluidStack fluidStack, Direction direction, float radius, float progress,
 		boolean inbound, MultiBufferSource buffer, PoseStack ms, int light) {

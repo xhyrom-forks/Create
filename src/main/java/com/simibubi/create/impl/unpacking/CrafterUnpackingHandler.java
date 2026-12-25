@@ -1,5 +1,6 @@
 package com.simibubi.create.impl.unpacking;
 
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -41,7 +42,7 @@ public enum CrafterUnpackingHandler implements UnpackingHandler {
 		if (inventories.isEmpty())
 			return false;
 
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			// insert in the order's defined ordering
 			int max = Math.min(inventories.size(), order.stacks().size());
 			outer: for (int i = 0; i < max; i++) {

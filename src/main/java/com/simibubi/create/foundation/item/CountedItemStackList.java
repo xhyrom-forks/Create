@@ -35,7 +35,7 @@ public class CountedItemStackList {
 	Map<Item, Set<ItemStackEntry>> items = new HashMap<>();
 
 	public CountedItemStackList(Storage<ItemVariant> inventory, FilteringBehaviour filteringBehaviour) {
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			for (StorageView<ItemVariant> view : inventory.nonEmptyViews()) {
 				ItemVariant resource = view.getResource();
 				ItemStack stack = resource.toStack();

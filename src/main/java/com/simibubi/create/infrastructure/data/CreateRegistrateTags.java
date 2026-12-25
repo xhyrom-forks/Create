@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.simibubi.create.AllItems;
+import com.simibubi.create.AllFluids;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.AllTags.AllBlockTags;
 import com.simibubi.create.AllTags.AllEntityTags;
@@ -260,6 +261,10 @@ public class CreateRegistrateTags {
 
 		prov.tag(AllFluidTags.BOTTOMLESS_ALLOW.tag)
 			.add(Fluids.WATER, Fluids.LAVA);
+
+		if (AllFluids.MILK != null)
+			prov.tag(Tags.Fluids.MILK)
+				.add(AllFluids.MILK, AllFluids.FLOWING_MILK);
 
 		prov.tag(AllFluidTags.FAN_PROCESSING_CATALYSTS_BLASTING.tag)
 			.add(Fluids.LAVA, Fluids.FLOWING_LAVA);

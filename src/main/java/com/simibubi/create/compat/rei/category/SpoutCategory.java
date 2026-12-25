@@ -1,5 +1,6 @@
 package com.simibubi.create.compat.rei.category;
 
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -71,7 +72,7 @@ public class SpoutCategory extends CreateRecipeCategory<FillingRecipe> {
 			}
 
 			for (EntryStack<dev.architectury.fluid.FluidStack> fluidEntry: fluidStacks) {
-				FluidStack fluidStack = new FluidStack(fluidEntry.getValue().getFluid(), fluidEntry.getValue().getAmount(), fluidEntry.getValue().getTag());
+				FluidStack fluidStack = CreateRecipeCategory.fromREIFluid(fluidEntry.getValue());
 				ItemStack copy = stack.copy();
 				MutableContainerItemContext ctx = new MutableContainerItemContext(copy);
 				Storage<FluidVariant> fhi = ctx.find(FluidStorage.ITEM);
@@ -80,7 +81,7 @@ public class SpoutCategory extends CreateRecipeCategory<FillingRecipe> {
 						return;
 					FluidStack fluidCopy = fluidStack.copy();
 					fluidCopy.setAmount(FluidConstants.BUCKET);
-					try(Transaction t = Transaction.openOuter()) {
+					try(Transaction t = TransferUtil.openTransaction()) {
 						fhi.insert(fluidCopy.getVariant(), fluidCopy.getAmount(), t);
 						t.commit();
 					}

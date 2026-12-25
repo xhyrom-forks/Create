@@ -10,14 +10,13 @@
   "type": "create:pressing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "betterend:jungle_moss"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "betterend:jungle_moss_path"
-      }
+      "item": "betterend:jungle_moss_path"
     }
   ]
 }

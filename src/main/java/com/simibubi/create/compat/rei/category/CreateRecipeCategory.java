@@ -34,6 +34,7 @@ import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 
 import net.minecraft.ChatFormatting;
@@ -167,6 +168,10 @@ public abstract class CreateRecipeCategory<T extends Recipe<?>> implements Displ
 		return dev.architectury.fluid.FluidStack.create(stack.getFluid(), stack.getAmount(), stack.getComponentsPatch());
 	}
 
+	public static FluidStack fromREIFluid(dev.architectury.fluid.FluidStack fluidStack) {
+		return new FluidStack(FluidVariant.of(fluidStack.getFluid(), fluidStack.getPatch()), fluidStack.getAmount());
+	}
+
 	public static List<dev.architectury.fluid.FluidStack> convertToREIFluids(List<FluidStack> stacks) {
 		List<dev.architectury.fluid.FluidStack> newFluids = new ArrayList<>();
 		stacks.forEach(fluidStack -> newFluids.add(convertToREIFluid(fluidStack)));
@@ -195,7 +200,7 @@ public abstract class CreateRecipeCategory<T extends Recipe<?>> implements Displ
 			Slot slot = (Slot) widget;
 			ClientEntryStacks.setTooltipProcessor(slot.getCurrentEntry(), (entryStack, tooltip) -> {
 				dev.architectury.fluid.FluidStack fluidStack = entryStack.castValue();
-				FluidStack fluid = new FluidStack(fluidStack.getFluid(), fluidStack.getAmount(), fluidStack.getTag());
+				FluidStack fluid = fromREIFluid(fluidStack);
 				if (fluid.getFluid()
 						.isSame(AllFluids.POTION.get())) {
 					Component name = FluidVariantAttributes.getName(fluid.getVariant());
@@ -205,7 +210,7 @@ public abstract class CreateRecipeCategory<T extends Recipe<?>> implements Displ
 						tooltip.entries().set(0, Tooltip.entry(name));
 
 					ArrayList<Component> potionTooltip = new ArrayList<>();
-					PotionFluidHandler.addPotionTooltip(fluid, potionTooltip, 1);
+					PotionFluidHandler.addPotionTooltip(fluid, potionTooltip::add, 1);
 					ArrayList<Tooltip.Entry> potionEntries = new ArrayList<>();
 					potionTooltip.forEach(component -> potionEntries.add(Tooltip.entry(component)));
 					// why 2 here??? it works though
@@ -230,7 +235,7 @@ public abstract class CreateRecipeCategory<T extends Recipe<?>> implements Displ
 	public static void setFluidTooltip(Slot slot) {
 		ClientEntryStacks.setTooltipProcessor(slot.getCurrentEntry(), (entryStack, tooltip) -> {
 			dev.architectury.fluid.FluidStack fluidStack = entryStack.castValue();
-			FluidStack fluid = new FluidStack(fluidStack.getFluid(), fluidStack.getAmount(), fluidStack.getTag());
+			FluidStack fluid = fromREIFluid(fluidStack);
 			if (fluid.getFluid()
 					.isSame(AllFluids.POTION.get())) {
 				Component name = FluidVariantAttributes.getName(fluid.getVariant());
@@ -240,7 +245,7 @@ public abstract class CreateRecipeCategory<T extends Recipe<?>> implements Displ
 					tooltip.entries().set(0, Tooltip.entry(name));
 
 				ArrayList<Component> potionTooltip = new ArrayList<>();
-				PotionFluidHandler.addPotionTooltip(fluid, potionTooltip, 1);
+				PotionFluidHandler.addPotionTooltip(fluid, potionTooltip::add, 1);
 				ArrayList<Tooltip.Entry> potionEntries = new ArrayList<>();
 				potionTooltip.forEach(component -> potionEntries.add(Tooltip.entry(component)));
 				tooltip.entries().addAll(1, potionEntries.stream().toList());

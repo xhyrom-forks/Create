@@ -414,7 +414,7 @@ public class FluidDrainingBehaviour extends FluidManipulationBehaviour {
 	}
 
 	public FluidStack getDrainableFluid(BlockPos rootPos) {
-		try (Transaction t = Transaction.openOuter()) { // simulate pullNext
+		try (Transaction t = TransferUtil.openTransaction()) { // simulate pullNext
 			if (fluid == null || isSearching() || !pullNext(rootPos, t)) {
 				return FluidStack.EMPTY;
 			}

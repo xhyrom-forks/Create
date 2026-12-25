@@ -1,28 +1,22 @@
 {
-  "type": "create:pressing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "byg:lush_grass"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "results": [
-    {
-      "item": {
-        "id": "byg:lush_grass_path"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "byg"
       ]
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "byg:lush_grass"
+    }
+  ],
+  "results": [
+    {
+      "item": "byg:lush_grass_path"
     }
   ]
 }

@@ -1,28 +1,22 @@
 {
-  "type": "create:pressing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "atmospheric:crustose"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "results": [
-    {
-      "item": {
-        "id": "atmospheric:crustose_path"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "atmospheric"
       ]
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "atmospheric:crustose"
+    }
+  ],
+  "results": [
+    {
+      "item": "atmospheric:crustose_path"
     }
   ]
 }

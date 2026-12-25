@@ -16,28 +16,48 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
-import io.github.fabricators_of_create.porting_lib.entity.events.EntityEvents;
-import io.github.fabricators_of_create.porting_lib.entity.events.LivingEntityEvents;
+import io.github.fabricators_of_create.porting_lib.entity.events.EntityEvent;
+import io.github.fabricators_of_create.porting_lib.entity.events.living.LivingEvent;
 
 public class CardboardArmorHandler {
 
-	public static void playerHitboxChangesWhenHidingAsBox(EntityEvents.Size event) {
+	public static void playerHitboxChangesWhenHidingAsBox(EntityEvent.Size event) {
 		Entity entity = event.getEntity();
 		if (!entity.isAlive())
 			return;
 		if (!testForStealth(entity))
 			return;
 
-		event.setNewSize(EntityDimensions.fixed(0.6F, 0.8F).withEyeHeight(0.6F));
+		float scale = entity instanceof LivingEntity le ? le.getScale() : 1.0F;
+		event.setNewSize(EntityDimensions.fixed(0.6F * scale, 0.8F * scale).withEyeHeight(0.6F * scale));
+		event.setNewEyeHeight(0.6F * scale);
 
-		if (!entity.level()
-			.isClientSide() && entity instanceof Player p)
+		if (!entity.level().isClientSide() && entity instanceof Player p)
 			AllAdvancements.CARDBOARD_ARMOR.awardTo(p);
 	}
 
-	public static void playersStealthWhenWearingCardboard(LivingEntity entity) {
-		// Visibility event hook is temporarily disabled on this port path.
+	public static void playerChangesEquipment(LivingEntity entity, EquipmentSlot slot, ItemStack oldStack, ItemStack newStack) {
+		if (entity instanceof Player player && player.getPose() == Pose.CROUCHING && (
+			isCardboardArmor(player.getItemBySlot(EquipmentSlot.HEAD))
+				|| isCardboardArmor(player.getItemBySlot(EquipmentSlot.CHEST))
+				|| isCardboardArmor(player.getItemBySlot(EquipmentSlot.LEGS))
+				|| isCardboardArmor(player.getItemBySlot(EquipmentSlot.FEET))
+		)) {
+			if (!player.level().isClientSide()) {
+				Pose pose = player.getPose();
+				player.setPose(pose == Pose.CROUCHING ? Pose.STANDING : Pose.CROUCHING);
+				player.setPose(pose);
+			}
+		}
+	}
+
+	public static void playersStealthWhenWearingCardboard(LivingEvent.LivingVisibilityEvent event) {
+		LivingEntity entity = event.getEntity();
+		if (!testForStealth(entity))
+			return;
+		event.modifyVisibility(0);
 	}
 
 	public static void mobsMayLoseTargetWhenItIsWearingCardboard(LivingEntity entity) {
@@ -83,6 +103,10 @@ public class CardboardArmorHandler {
 		if (!AllItems.CARDBOARD_BOOTS.isIn(entity.getItemBySlot(EquipmentSlot.FEET)))
 			return false;
 		return true;
+	}
+
+	public static boolean isCardboardArmor(ItemStack stack) {
+		return stack.getItem() instanceof CardboardArmorItem;
 	}
 
 }

@@ -51,7 +51,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 
 import io.github.fabricators_of_create.porting_lib.entity.IEntityWithComplexSpawn;
-import io.github.fabricators_of_create.porting_lib.entity.events.LivingAttackEvent;
 import com.simibubi.create.infrastructure.fabric.transfer.item.ItemStackHandler;
 
 public class PackageEntity extends LivingEntity implements IEntityWithComplexSpawn {

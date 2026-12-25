@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "immersiveengineering:nugget_lead"
-      }
+      "item": "immersiveengineering:nugget_lead"
     }
   ]
 }

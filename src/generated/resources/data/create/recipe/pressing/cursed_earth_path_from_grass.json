@@ -1,28 +1,22 @@
 {
-  "type": "create:pressing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "vampirism:cursed_grass"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "results": [
-    {
-      "item": {
-        "id": "vampirism:cursed_earth_path"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "vampirism"
       ]
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "vampirism:cursed_grass"
+    }
+  ],
+  "results": [
+    {
+      "item": "vampirism:cursed_earth_path"
     }
   ]
 }

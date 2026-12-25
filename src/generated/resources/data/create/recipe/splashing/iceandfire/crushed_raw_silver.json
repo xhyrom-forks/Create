@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "iceandfire:silver_nugget"
-      }
+      "item": "iceandfire:silver_nugget"
     }
   ]
 }

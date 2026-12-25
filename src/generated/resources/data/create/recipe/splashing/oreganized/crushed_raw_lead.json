@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "oreganized:lead_nugget"
-      }
+      "item": "oreganized:lead_nugget"
     }
   ]
 }

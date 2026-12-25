@@ -63,6 +63,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
@@ -1511,7 +1514,7 @@ public class StandardRecipeGen extends CreateRecipeProvider {
 		private String suffix;
 		private Supplier<? extends ItemLike> result;
 		private ResourceLocation compatDatagenOutput;
-		List<Object> recipeConditions;
+		List<ResourceCondition> recipeConditions;
 
 		private Supplier<ItemPredicate> unlockedBy;
 		private int amount;
@@ -1553,14 +1556,14 @@ public class StandardRecipeGen extends CreateRecipeProvider {
 		}
 
 		GeneratedRecipeBuilder whenModLoaded(String modid) {
-			return this;
+			return withCondition(ResourceConditions.allModsLoaded(modid));
 		}
 
 		GeneratedRecipeBuilder whenModMissing(String modid) {
-			return this;
+			return withCondition(ResourceConditions.not(ResourceConditions.allModsLoaded(modid)));
 		}
 
-		GeneratedRecipeBuilder withCondition(Object condition) {
+		GeneratedRecipeBuilder withCondition(ResourceCondition condition) {
 			recipeConditions.add(condition);
 			return this;
 		}
@@ -1577,7 +1580,8 @@ public class StandardRecipeGen extends CreateRecipeProvider {
 					builder.apply(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result.get(), amount));
 				if (unlockedBy != null)
 					b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
-				b.save(consumer, createLocation("crafting"));
+				RecipeOutput conditionalOutput = RecipeOutputConditions.wrap(consumer, recipeConditions);
+				b.save(conditionalOutput, createLocation("crafting"));
 			});
 		}
 
@@ -1588,9 +1592,9 @@ public class StandardRecipeGen extends CreateRecipeProvider {
 				if (unlockedBy != null)
 					b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
 
-				RecipeOutput conditionalOutput = recipeOutput;
+				RecipeOutput conditionalOutput = RecipeOutputConditions.wrap(recipeOutput, recipeConditions);
 
-				b.save(recipeOutput, createLocation("crafting"));
+				b.save(conditionalOutput, createLocation("crafting"));
 			});
 		}
 
@@ -1603,7 +1607,8 @@ public class StandardRecipeGen extends CreateRecipeProvider {
 				b.unlocks("has_item", inventoryTrigger(ItemPredicate.Builder.item()
 					.of(base.get())
 					.build()));
-				b.save(consumer, createLocation("crafting"));
+				RecipeOutput conditionalOutput = RecipeOutputConditions.wrap(consumer, recipeConditions);
+				b.save(conditionalOutput, createLocation("crafting"));
 			});
 		}
 
@@ -1692,7 +1697,7 @@ public class StandardRecipeGen extends CreateRecipeProvider {
 					if (unlockedBy != null)
 						b.unlockedBy("has_item", inventoryTrigger(unlockedBy.get()));
 
-					RecipeOutput conditionalOutput = recipeOutput;
+					RecipeOutput conditionalOutput = RecipeOutputConditions.wrap(recipeOutput, recipeConditions);
 
 					b.save(
 						isOtherMod ? new ModdedCookingRecipeOutput(conditionalOutput, compatDatagenOutput) : conditionalOutput,
@@ -1708,7 +1713,7 @@ public class StandardRecipeGen extends CreateRecipeProvider {
 		return "Create's Standard Recipes";
 	}
 
-	public StandardRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+	public StandardRecipeGen(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
 

@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "buzzier_bees"
+      ]
+    }
+  ],
   "type": "create:milling",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "buzzier_bees:buttercup"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "buzzier_bees:buttercup"
     }
   ],
   "processing_time": 50,
@@ -23,14 +27,6 @@
       "item": {
         "id": "minecraft:lime_dye"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "buzzier_bees"
-      ]
     }
   ]
 }

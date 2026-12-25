@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "simplefarming"
+      ]
+    }
+  ],
   "type": "create:crushing",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "simplefarming:barley"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "simplefarming:barley"
     }
   ],
   "processing_time": 150,
@@ -26,17 +30,7 @@
     },
     {
       "chance": 0.25,
-      "item": {
-        "id": "simplefarming:barley_seeds"
-      }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "simplefarming"
-      ]
+      "item": "simplefarming:barley_seeds"
     }
   ]
 }

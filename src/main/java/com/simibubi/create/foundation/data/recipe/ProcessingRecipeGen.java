@@ -34,7 +34,7 @@ public abstract class ProcessingRecipeGen extends CreateRecipeProvider {
 	protected static final long BUCKET = FluidConstants.BUCKET;
 	protected static final long BOTTLE = FluidConstants.BOTTLE;
 
-	public static void registerAll(DataGenerator gen, PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+	public static DataProvider registerAll(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		GENERATORS.add(new CrushingRecipeGen(output, registries));
 		GENERATORS.add(new MillingRecipeGen(output, registries));
 		GENERATORS.add(new CuttingRecipeGen(output, registries));
@@ -65,7 +65,7 @@ public abstract class ProcessingRecipeGen extends CreateRecipeProvider {
 		};
 	}
 
-	public ProcessingRecipeGen(PackOutput generator, CompletableFuture<HolderLookup.Provider> registries) {
+	public ProcessingRecipeGen(FabricDataOutput generator, CompletableFuture<HolderLookup.Provider> registries) {
 		super(generator, registries);
 	}
 

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.equipment.toolbox;
 
+import com.simibubi.create.infrastructure.fabric.transfer.TransferUtil;
 import static com.simibubi.create.foundation.gui.AllGuiTextures.TOOLBELT_HOTBAR_OFF;
 import static com.simibubi.create.foundation.gui.AllGuiTextures.TOOLBELT_HOTBAR_ON;
 import static com.simibubi.create.foundation.gui.AllGuiTextures.TOOLBELT_SELECTED_OFF;
@@ -92,7 +93,7 @@ public class ToolboxHandlerClient {
 
 		for (ToolboxBlockEntity toolboxBlockEntity : toolboxes) {
 			ToolboxInventory inventory = toolboxBlockEntity.inventory;
-			try (Transaction t = Transaction.openOuter()) {
+			try (Transaction t = TransferUtil.openTransaction()) {
 				for (int comp = 0; comp < 8; comp++) {
 					ItemStack inSlot = inventory.takeFromCompartment(1, comp, t);
 					if (inSlot.isEmpty())

@@ -20,7 +20,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-import io.github.fabricators_of_create.porting_lib.event.client.RenderHandCallback.RenderHandEvent;
+import io.github.fabricators_of_create.porting_lib.client_events.event.client.RenderHandEvent;
 import io.github.fabricators_of_create.porting_lib.util.FirstPersonRendererHelper;
 
 public class ExtendoGripRenderHandler {

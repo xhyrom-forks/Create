@@ -10,14 +10,13 @@
   "type": "create:pressing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "betterend:end_mycelium"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "betterend:end_mycelium_path"
-      }
+      "item": "betterend:end_mycelium_path"
     }
   ]
 }

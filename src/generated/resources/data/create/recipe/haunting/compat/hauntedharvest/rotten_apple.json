@@ -15,9 +15,7 @@
   ],
   "results": [
     {
-      "item": {
-        "id": "hauntedharvest:rotten_apple"
-      }
+      "item": "hauntedharvest:rotten_apple"
     }
   ]
 }

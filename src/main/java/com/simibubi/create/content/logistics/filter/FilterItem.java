@@ -49,7 +49,6 @@ import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 
 import com.simibubi.create.infrastructure.fabric.transfer.item.ItemStackHandler;
 import com.simibubi.create.infrastructure.fabric.transfer.item.ItemStackHandler;
-import io.github.fabricators_of_create.porting_lib.util.NetworkHooks;
 
 public class FilterItem extends Item implements MenuProvider, SupportsItemCopying, ExtendedScreenHandlerFactory<RegistryFriendlyByteBuf> {
 

@@ -1,30 +1,24 @@
 {
-  "type": "create:crushing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "immersiveengineering:coke"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "processing_time": 200,
-  "results": [
-    {
-      "count": 9,
-      "item": {
-        "id": "immersiveengineering:dust_coke"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "immersiveengineering"
       ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "immersiveengineering:coke"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 9,
+      "item": "immersiveengineering:dust_coke"
     }
   ]
 }

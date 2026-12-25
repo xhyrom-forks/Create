@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "byg"
+      ]
+    }
+  ],
   "type": "create:crushing",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "byg:cryptic_redstone_ore"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "byg:cryptic_redstone_ore"
     }
   ],
   "processing_time": 250,
@@ -32,17 +36,7 @@
     },
     {
       "chance": 0.125,
-      "item": {
-        "id": "byg:cryptic_stone"
-      }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "byg"
-      ]
+      "item": "byg:cryptic_stone"
     }
   ]
 }

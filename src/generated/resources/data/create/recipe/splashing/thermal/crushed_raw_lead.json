@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "thermal:lead_nugget"
-      }
+      "item": "thermal:lead_nugget"
     }
   ]
 }

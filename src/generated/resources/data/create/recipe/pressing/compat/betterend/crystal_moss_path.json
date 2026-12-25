@@ -10,14 +10,13 @@
   "type": "create:pressing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "betterend:crystal_moss"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "betterend:crystal_moss_path"
-      }
+      "item": "betterend:crystal_moss_path"
     }
   ]
 }

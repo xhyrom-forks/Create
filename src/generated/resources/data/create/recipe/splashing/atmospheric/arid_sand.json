@@ -1,13 +1,17 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "atmospheric"
+      ]
+    }
+  ],
   "type": "create:splashing",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "atmospheric:arid_sand"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "atmospheric:arid_sand"
     }
   ],
   "results": [
@@ -19,17 +23,7 @@
     },
     {
       "chance": 0.05,
-      "item": {
-        "id": "atmospheric:aloe_kernels"
-      }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "atmospheric"
-      ]
+      "item": "atmospheric:aloe_kernels"
     }
   ]
 }

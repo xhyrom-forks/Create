@@ -17,15 +17,11 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "byg:anthracite"
-      }
+      "item": "byg:anthracite"
     },
     {
       "chance": 0.5,
-      "item": {
-        "id": "byg:anthracite"
-      }
+      "item": "byg:anthracite"
     },
     {
       "chance": 0.75,
@@ -35,9 +31,7 @@
     },
     {
       "chance": 0.125,
-      "item": {
-        "id": "byg:brimstone"
-      }
+      "item": "byg:brimstone"
     }
   ]
 }

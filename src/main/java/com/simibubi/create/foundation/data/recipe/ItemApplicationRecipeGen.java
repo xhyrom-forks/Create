@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllRecipeTypes;
+import com.simibubi.create.AllTags;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -41,15 +42,15 @@ public class ItemApplicationRecipeGen extends ProcessingRecipeGen {
 
 	protected GeneratedRecipe woodCasingIngredient(String type, Supplier<Ingredient> ingredient,
 		Supplier<ItemLike> output) {
-		create(type + "_casing_from_log", b -> b.require(Tags.Items.STRIPPED_LOGS)
+		create(type + "_casing_from_log", b -> b.require(AllTags.commonItemTag("stripped_logs"))
 			.require(ingredient.get())
 			.output(output.get()));
-		return create(type + "_casing_from_wood", b -> b.require(Tags.Items.STRIPPED_WOODS)
+		return create(type + "_casing_from_wood", b -> b.require(AllTags.commonItemTag("stripped_wood"))
 			.require(ingredient.get())
 			.output(output.get()));
 	}
 
-	public ItemApplicationRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+	public ItemApplicationRecipeGen(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
 

@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "mekanism:nugget_tin"
-      }
+      "item": "mekanism:nugget_tin"
     }
   ]
 }

@@ -10,6 +10,7 @@
   "type": "create:crushing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "druidcraft:amber_ore"
     }
   ],
@@ -17,15 +18,11 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "druidcraft:amber"
-      }
+      "item": "druidcraft:amber"
     },
     {
       "chance": 0.5,
-      "item": {
-        "id": "druidcraft:amber"
-      }
+      "item": "druidcraft:amber"
     },
     {
       "chance": 0.125,

@@ -18,12 +18,13 @@ import com.simibubi.create.foundation.item.ItemHelper;
 
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.fabric.constants.FabricTypes;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.runtime.IIngredientManager;
+import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -51,7 +52,7 @@ public class SpoutCategory extends CreateRecipeCategory<FillingRecipe> {
 	}
 
 	public static void consumeRecipes(Consumer<RecipeHolder<FillingRecipe>> consumer, IIngredientManager ingredientManager) {
-		Collection<FluidStack> fluidStacks = ingredientManager.getAllIngredients(NeoForgeTypes.FLUID_STACK)
+		Collection<FluidStack> fluidStacks = ingredientManager.getAllIngredients(FabricTypes.FLUID_STACK)
 			.stream().map(CreateRecipeCategory::fromJei).toList();
 		for (ItemStack stack : ingredientManager.getAllIngredients(VanillaTypes.ITEM_STACK)) {
 			if (PotionFluidHandler.isPotionItem(stack)) {
@@ -98,15 +99,15 @@ public class SpoutCategory extends CreateRecipeCategory<FillingRecipe> {
 					continue;
 
 				Ingredient bucket = Ingredient.of(stack);
-				ResourceLocation itemName = CatnipServices.REGISTRIES.getKeyOrThrow(stack.getItem());
-				ResourceLocation fluidName = CatnipServices.REGISTRIES.getKeyOrThrow(fluidCopy.getFluid());
-				consumer.accept(new ProcessingRecipeBuilder<>(FillingRecipe::new,
-					Create.asResource("fill_" + itemName.getNamespace() + "_" + itemName.getPath()
-						+ "_with_" + fluidName.getNamespace() + "_" + fluidName.getPath()))
+				ResourceLocation itemName = RegisteredObjectsHelper.getKeyOrThrow(stack.getItem());
+				ResourceLocation fluidName = RegisteredObjectsHelper.getKeyOrThrow(fluidCopy.getFluid());
+				ResourceLocation recipeId = Create.asResource("fill_" + itemName.getNamespace() + "_" + itemName.getPath()
+					+ "_with_" + fluidName.getNamespace() + "_" + fluidName.getPath());
+				consumer.accept(new RecipeHolder<>(recipeId, new ProcessingRecipeBuilder<>(FillingRecipe::new, recipeId)
 					.withItemIngredients(bucket)
 					.withFluidIngredients(FluidIngredient.fromFluidStack(fluidCopy))
 					.withSingleItemOutput(container)
-					.build());
+					.build()));
 			}
 		}
 	}

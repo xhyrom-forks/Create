@@ -1,29 +1,23 @@
 {
-  "type": "create:milling",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "ae2:fluix_crystal"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "processing_time": 200,
-  "results": [
-    {
-      "item": {
-        "id": "ae2:fluix_dust"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "ae2"
       ]
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "ae2:fluix_crystal"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "item": "ae2:fluix_dust"
     }
   ]
 }

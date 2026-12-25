@@ -1,28 +1,28 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "thermal"
+      ]
+    }
+  ],
   "type": "create:crushing",
   "ingredients": [
     {
-      "ingredients": [
-        {
-          "item": "thermal:niter_ore"
-        }
-      ],
-      "fabric:type": "fabric:any"
+      "fabric:type": "create:item_id",
+      "item": "thermal:niter_ore"
     }
   ],
   "processing_time": 350,
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "thermal:niter"
-      }
+      "item": "thermal:niter"
     },
     {
       "chance": 0.25,
-      "item": {
-        "id": "thermal:niter"
-      }
+      "item": "thermal:niter"
     },
     {
       "chance": 0.12,
@@ -35,14 +35,6 @@
       "item": {
         "id": "create:experience_nugget"
       }
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "thermal"
-      ]
     }
   ]
 }

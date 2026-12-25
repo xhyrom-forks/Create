@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "oreganized:silver_nugget"
-      }
+      "item": "oreganized:silver_nugget"
     }
   ]
 }

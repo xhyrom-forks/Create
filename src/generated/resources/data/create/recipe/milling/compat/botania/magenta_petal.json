@@ -16,9 +16,7 @@
   "processing_time": 50,
   "results": [
     {
-      "item": {
-        "id": "minecraft:magenta_dye"
-      }
+      "item": "minecraft:magenta_dye"
     }
   ]
 }

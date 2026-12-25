@@ -39,7 +39,7 @@ public class PotionEffectHandler implements OpenPipeEffectHandler {
 
 	private static PotionContents getContents(FluidStack fluid) {
 		FluidStack copy = fluid.copy();
-		copy.setAmount(250);
+		copy.setAmount(net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BOTTLE);
 		ItemStack bottle = PotionFluidHandler.fillBottle(new ItemStack(Items.GLASS_BOTTLE), copy);
 		return bottle.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
 	}

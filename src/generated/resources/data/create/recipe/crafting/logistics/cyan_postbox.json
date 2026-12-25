@@ -18,7 +18,7 @@
     "A"
   ],
   "result": {
+    "count": 1,
     "id": "create:cyan_postbox"
-  },
-  "show_notification": true
+  }
 }

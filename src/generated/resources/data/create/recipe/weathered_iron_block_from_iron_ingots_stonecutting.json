@@ -4,7 +4,7 @@
     "tag": "c:iron_ingots"
   },
   "result": {
-    "id": "create:weathered_iron_block",
-    "count": 2
+    "count": 2,
+    "id": "create:weathered_iron_block"
   }
 }

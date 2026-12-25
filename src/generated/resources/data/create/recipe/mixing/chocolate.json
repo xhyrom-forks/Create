@@ -9,9 +9,9 @@
       "item": "minecraft:cocoa_beans"
     },
     {
+      "type": "fluid_tag",
       "amount": 27000,
-      "fluid_tag": "c:milk",
-      "type": "fluid_tag"
+      "fluid_tag": "c:milk"
     }
   ],
   "results": [

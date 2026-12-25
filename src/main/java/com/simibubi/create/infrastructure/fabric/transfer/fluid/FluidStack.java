@@ -16,6 +16,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.component.DataComponentHolder;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -27,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -73,7 +75,7 @@ public final class FluidStack implements DataComponentHolder {
 		FluidStack::fromNetworkData
 	);
 
-	private final FluidVariant variant;
+	private FluidVariant variant;
 	private long amount;
 
 	public FluidStack(FluidVariant variant, long amount) {
@@ -149,6 +151,28 @@ public final class FluidStack implements DataComponentHolder {
 
 	public DataComponentPatch getComponentsPatch() {
 		return !this.isEmpty() ? this.variant.getComponents() : DataComponentPatch.EMPTY;
+	}
+
+	@Nullable
+	public <T> T set(DataComponentType<? super T> type, @Nullable T value) {
+		if (this.isEmpty())
+			return null;
+		DataComponentPatch.Builder builder = DataComponentPatch.builder();
+		if (value == null)
+			builder.remove(type);
+		else
+			builder.set(type, value);
+		this.variant = this.variant.withComponentChanges(builder.build());
+		return value;
+	}
+
+	@Nullable
+	public <T> T remove(DataComponentType<? extends T> type) {
+		if (this.isEmpty())
+			return null;
+		T previous = this.get(type);
+		this.variant = this.variant.withComponentChanges(DataComponentPatch.builder().remove(type).build());
+		return previous;
 	}
 
 	public long getAmount() {
@@ -233,6 +257,28 @@ public final class FluidStack implements DataComponentHolder {
 		);
 	}
 
+	private static FluidStack parseLegacy(HolderLookup.Provider registries, String rawId, long legacyAmount, CompoundTag fluidTag) {
+		ResourceLocation id = ResourceLocation.tryParse(rawId);
+		if (id == null) {
+			return EMPTY;
+		}
+		Fluid fluid = BuiltInRegistries.FLUID.get(id);
+		if (fluid == Fluids.EMPTY) {
+			return EMPTY;
+		}
+		if (legacyAmount <= 0) {
+			return EMPTY;
+		}
+		// Legacy structures and saves store fluid amounts in millibuckets; Fabric uses droplets (1 mB = 81 droplets).
+		long amount = legacyAmount > Long.MAX_VALUE / 81 ? Long.MAX_VALUE : legacyAmount * 81;
+		DataComponentPatch components = DataComponentPatch.EMPTY;
+		if (fluidTag.contains("components", Tag.TAG_COMPOUND)) {
+			RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
+			components = DataComponentPatch.CODEC.parse(ops, fluidTag.getCompound("components")).result().orElse(DataComponentPatch.EMPTY);
+		}
+		return normalizeDecoded(new FluidStack(TransferUtil.fluidVariantOf(fluid, components), amount));
+	}
+
 	public static FluidStack parseOptional(HolderLookup.Provider registries, CompoundTag tag) {
 		if (tag.isEmpty()) {
 			return EMPTY;
@@ -243,6 +289,14 @@ public final class FluidStack implements DataComponentHolder {
 		for (int depth = 0; depth < 4; depth++) {
 			if (current.isEmpty()) {
 				return EMPTY;
+			}
+			// Legacy Forge fluid NBT: { id: "minecraft:water", amount: 1000 }
+			if (current.contains("id", Tag.TAG_STRING) && current.contains("amount", Tag.TAG_ANY_NUMERIC)) {
+				return parseLegacy(registries, current.getString("id"), current.getLong("amount"), current);
+			}
+			// Pre-1.20 Create fluid NBT: { FluidName: "minecraft:lava", Amount: 8000 }
+			if (current.contains("FluidName", Tag.TAG_STRING) && current.contains("Amount", Tag.TAG_ANY_NUMERIC)) {
+				return parseLegacy(registries, current.getString("FluidName"), current.getLong("Amount"), current);
 			}
 			if (current.contains("fluid", Tag.TAG_STRING) || current.contains("amount", Tag.TAG_ANY_NUMERIC)) {
 				break;

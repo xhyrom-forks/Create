@@ -16,9 +16,7 @@
   "processing_time": 200,
   "results": [
     {
-      "item": {
-        "id": "exnihilosequentia:dust"
-      }
+      "item": "exnihilosequentia:dust"
     }
   ]
 }

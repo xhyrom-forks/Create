@@ -1,5 +1,5 @@
-// 1.20.1	2025-03-02T01:33:13.791894632	Create/Create's Mechanical Crafting Recipes
-d2cc0e77f2d9864d6aa373e7be7ac83ef9bf357a data/create/recipes/mechanical_crafting/wand_of_symmetry.json
-b24b97d694f24fa366e5e559af45ec8c5ade90ae data/create/recipes/mechanical_crafting/potato_cannon.json
-d588edebb9150f6c857c0415a2099404db8fa383 data/create/recipes/mechanical_crafting/extendo_grip.json
-75ed217b219788ede2145726272f0ab2bb747edc data/create/recipes/mechanical_crafting/crushing_wheel.json
+// 1.21.1	2026-12-25T02:07:24.500569722	Create/Create's Mechanical Crafting Recipes
+c525511634e4dcd29ff707cfea7c24570c4b8b9c data/create/recipe/mechanical_crafting/crushing_wheel.json
+b02bb2a27f3225d2993b9fa5f9369cdff19ea440 data/create/recipe/mechanical_crafting/potato_cannon.json
+8e40a0f685d9a93f239a7beac322f446ce458069 data/create/recipe/mechanical_crafting/extendo_grip.json
+d1b078c8c735a31a95814f9e66dd7bbb41a58978 data/create/recipe/mechanical_crafting/wand_of_symmetry.json

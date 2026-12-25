@@ -107,7 +107,14 @@ public class CreateTestFunction {
 		return (helper) -> {
 			try {
 				method.invoke(null, helper);
-			} catch (IllegalAccessException | InvocationTargetException e) {
+			} catch (InvocationTargetException e) {
+				Throwable cause = e.getCause();
+				if (cause instanceof RuntimeException runtime)
+					throw runtime;
+				if (cause instanceof Error error)
+					throw error;
+				throw new RuntimeException(cause);
+			} catch (IllegalAccessException e) {
 				throw new RuntimeException(e);
 			}
 		};

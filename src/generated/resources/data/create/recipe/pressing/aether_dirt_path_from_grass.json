@@ -1,28 +1,22 @@
 {
-  "type": "create:pressing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "aether:aether_grass_block"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "results": [
-    {
-      "item": {
-        "id": "aether:aether_dirt_path"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "aether"
       ]
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "aether:aether_grass_block"
+    }
+  ],
+  "results": [
+    {
+      "item": "aether:aether_dirt_path"
     }
   ]
 }

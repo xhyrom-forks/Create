@@ -67,12 +67,12 @@ public class PotionFluidHandler {
 		PotionContents potion = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
 		BottleType bottleTypeFromItem = bottleTypeFromItem(stack.getItem());
 		if (potion.is(Potions.WATER) && potion.customEffects().isEmpty() && bottleTypeFromItem == BottleType.REGULAR)
-			return new FluidStack(Fluids.WATER, 250);
-		FluidStack fluid = getFluidFromPotion(potion, bottleTypeFromItem, 250);
+			return new FluidStack(Fluids.WATER, FluidConstants.BOTTLE);
+		FluidStack fluid = getFluidFromPotion(potion, bottleTypeFromItem, FluidConstants.BOTTLE);
 		return fluid;
 	}
 
-	public static FluidStack getFluidFromPotion(PotionContents potionContents, BottleType bottleType, int amount) {
+	public static FluidStack getFluidFromPotion(PotionContents potionContents, BottleType bottleType, long amount) {
 		if (potionContents.is(Potions.WATER) && bottleType == BottleType.REGULAR)
 			return new FluidStack(Fluids.WATER, amount);
 		return PotionFluid.of(amount, potionContents, bottleType);

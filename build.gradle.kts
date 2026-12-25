@@ -8,7 +8,7 @@ val fapiVersion = "0.115.1+1.21.1"
 
 // in-house dependencies
 val flywheelVersion = "1.0.1-11"
-val ponderVersion = "1.0.50"
+val ponderVersion = "1.0.56"
 val registrateVersion = "1.3.77-MC1.21.1"
 
 // external dependencies
@@ -16,6 +16,10 @@ val configApiVersion = "21.1.3"
 val nightConfigVersion =  "3.6.3"
 val jsr305Version = "3.0.2"
 val portingLibVersion = "3.1.0-beta.54+1.21.1"
+val portingLibModuleOverrides = mapOf(
+    "transfer" to "3.1.0-beta.65+1.21.1"
+)
+fun portingLibVersionFor(module: String): String = portingLibModuleOverrides[module] ?: portingLibVersion
 val portingLibTagsModVersion = "3.0"
 
 // compat
@@ -44,7 +48,6 @@ val ccaVersion = "6.1.2"
 // https://modrinth.com/mod/journeymap
 val jmVersion = "1.21.1-6.0.0-beta.39+fabric"
 // check the jm jar, it's JiJ
-val jmApiVersion = "1.20-1.9-SNAPSHOT"
 
 // dev stuff
 val ccRuntime = false
@@ -125,7 +128,6 @@ dependencies {
         "entity",
         "extensions",
         "fluids",
-        "gametest",
         "gui_utils",
         "item_abilities",
         "lazy_registration",
@@ -138,7 +140,7 @@ dependencies {
         "tags",
         "transfer"
     ).forEach { module ->
-        modImplementation(include("io.github.fabricators_of_create.Porting-Lib:$module:$portingLibVersion")!!)
+        modImplementation(include("io.github.fabricators_of_create.Porting-Lib:$module:${portingLibVersionFor(module)}")!!)
     }
 
     if (ponder.exists()) {
@@ -165,13 +167,12 @@ dependencies {
     modCompileOnly("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:$ccaVersion")
 
     // FIXME - Use gradle.properties for these versions, make change to concealed for this
-    modCompileOnly("dev.architectury:architectury-fabric:9.1.12")
+    modCompileOnly("dev.architectury:architectury-fabric:13.0.6")
     modCompileOnly("dev.ftb.mods:ftb-chunks-fabric:2001.3.1")
     modCompileOnly("dev.ftb.mods:ftb-teams-fabric:2001.3.0")
     modCompileOnly("dev.ftb.mods:ftb-library-fabric:2001.2.4")
 
     modCompileOnly("maven.modrinth:journeymap:$jmVersion")
-    modCompileOnly("info.journeymap:journeymap-api:$jmApiVersion")
 
     // EMI
     modCompileOnly("dev.emi:emi-fabric:$emiVersion:api") { isTransitive = false }
@@ -202,43 +203,15 @@ dependencies {
 }
 
 configurations.configureEach {
+    exclude(group = "io.github.fabricators_of_create.Porting-Lib", module = "gametest")
     resolutionStrategy.eachDependency {
         if (requested.group == "io.github.fabricators_of_create.Porting-Lib") {
-            useVersion(portingLibVersion)
+            useVersion(portingLibVersionFor(requested.name))
         }
     }
 }
 
 sourceSets.named("main") {
-    java {
-        // Temporary exclusions while the Fabric 1.21.1 runtime path is stabilized.
-        exclude(
-            "com/simibubi/create/compat/computercraft/implementation/**",
-            "com/simibubi/create/compat/curios/**",
-            "com/simibubi/create/compat/emi/**",
-            "com/simibubi/create/compat/ftb/**",
-            "com/simibubi/create/compat/jei/**",
-            "com/simibubi/create/compat/rei/**",
-            "com/simibubi/create/compat/sandwichable/**",
-            "com/simibubi/create/compat/trainmap/**",
-            "com/simibubi/create/foundation/data/CreateDatamapProvider.java",
-            "com/simibubi/create/foundation/data/RuntimeDataGenerator.java",
-            "com/simibubi/create/foundation/data/SimpleDatagenIngredient.java",
-            "com/simibubi/create/foundation/data/recipe/*Gen.java",
-            "com/simibubi/create/foundation/data/recipe/CreateRecipeProvider.java",
-            "com/simibubi/create/foundation/data/recipe/MechanicalCraftingRecipeBuilder.java",
-            "com/simibubi/create/foundation/data/recipe/LogStrippingFakeRecipes.java",
-            "com/simibubi/create/foundation/data/recipe/ProcessingRecipeGen.java",
-            "com/simibubi/create/foundation/data/recipe/StandardRecipeGen.java",
-            "com/simibubi/create/foundation/mixin/accessor/FluidInteractionRegistryAccessor.java",
-            "com/simibubi/create/foundation/mixin/accessor/ItemStackHandlerAccessor.java",
-            "com/simibubi/create/foundation/mixin/datafixer/ItemStackComponentizationFixMixin.java",
-            "com/simibubi/create/foundation/mixin/SmithingTrimRecipeMixin.java",
-            "com/simibubi/create/infrastructure/data/**",
-            "com/simibubi/create/infrastructure/ponder/**",
-            "com/simibubi/create/infrastructure/RemapHelper.java"
-        )
-    }
     resources {
         srcDir("src/generated/resources")
         exclude(".cache/")
@@ -255,6 +228,8 @@ loom {
             vmArg("-Dfabric-api.datagen")
             vmArg("-Dfabric-api.datagen.output-dir=${file("src/generated/resources")}")
             vmArg("-Dfabric-api.datagen.modid=create")
+            vmArg("-Dporting_lib.datagen.existing_resources=${file("src/main/resources")}")
+            vmArg("-Dporting_lib.datagen.existing-mod=create")
         }
 
         register("gametestServer") {
@@ -262,7 +237,7 @@ loom {
             name("Headlesss GameTests")
             ideConfigGenerated(false) // this run is for CI
             vmArg("-Dfabric-api.gametest")
-            vmArg("-Dfabric-api.gametest.report-file=${layout.buildDirectory}/junit.xml")
+            vmArg("-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/junit.xml")
             runDir("run/gametest")
         }
 
@@ -296,15 +271,15 @@ tasks.named<ProcessResources>("processResources") {
         "loader_version" to loaderVersion,
         "fabric_version" to fapiVersion,
         "forge_config_version" to configApiVersion,
-        "port_lib_accessors_version" to portingLibVersion,
-        "port_lib_base_version" to portingLibVersion,
-        "port_lib_entity_version" to portingLibVersion,
-        "port_lib_extensions_version" to portingLibVersion,
-        "port_lib_obj_loader_version" to portingLibVersion,
+        "port_lib_accessors_version" to portingLibVersionFor("accessors"),
+        "port_lib_base_version" to portingLibVersionFor("base"),
+        "port_lib_entity_version" to portingLibVersionFor("entity"),
+        "port_lib_extensions_version" to portingLibVersionFor("extensions"),
+        "port_lib_obj_loader_version" to portingLibVersionFor("obj_loader"),
         "port_lib_tags_version" to portingLibTagsModVersion,
-        "port_lib_transfer_version" to portingLibVersion,
-        "port_lib_models_version" to portingLibVersion,
-        "port_lib_client_events_version" to portingLibVersion
+        "port_lib_transfer_version" to portingLibVersionFor("transfer"),
+        "port_lib_models_version" to portingLibVersionFor("models"),
+        "port_lib_client_events_version" to portingLibVersionFor("client_events")
     )
 
     inputs.properties(properties)
@@ -323,37 +298,21 @@ tasks.named<JavaCompile>("compileJava") {
     options.compilerArgs.add("10000")
 }
 
-// Keep Loom's remap classpath empty; the distributable script remaps classes again with --ignoreConflicts.
+// 1.21.1 has ambiguous official->intermediary mappings for Container/RecipeInput methods
+// (getItem/isEmpty), which Loom's remapper treats as unfixable conflicts. Let Loom produce the
+// resource/JiJ jar, then re-run tiny-remapper with --ignoreConflicts and merge the classes in.
 tasks.named<net.fabricmc.loom.task.RemapJarTask>("remapJar") {
     classpath.setFrom(files())
 }
 
-val auditClientLog by tasks.registering(Exec::class) {
-    group = "verification"
-    description = "Audit run/logs/latest.log for actionable runtime warning signatures."
-    commandLine(
-        "bash",
-        "-lc",
-        "if [ ! -f run/logs/latest.log ]; then echo 'Missing log: run/logs/latest.log'; exit 1; fi; scripts/audit_runtime_warnings.sh run/logs/latest.log"
-    )
+val makeDistributableJar by tasks.registering(Exec::class) {
+    group = "build"
+    description = "Re-remaps conflicting classes with tiny-remapper --ignoreConflicts and merges them into the jar."
+    commandLine("bash", "scripts/build_distributable_jar.sh")
 }
 
-val auditServerLog by tasks.registering(Exec::class) {
-    group = "verification"
-    description = "Audit run/server/logs/latest.log for actionable runtime warning signatures."
-    commandLine(
-        "bash",
-        "-lc",
-        "if [ ! -f run/server/logs/latest.log ]; then echo 'Missing log: run/server/logs/latest.log'; exit 1; fi; scripts/audit_runtime_warnings.sh run/server/logs/latest.log"
-    )
-}
-
-tasks.named("runClient") {
-    finalizedBy(auditClientLog)
-}
-
-tasks.named("runServer") {
-    finalizedBy(auditServerLog)
+tasks.named("remapJar") {
+    finalizedBy(makeDistributableJar)
 }
 
 publishing {

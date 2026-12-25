@@ -17,15 +17,11 @@
   "results": [
     {
       "count": 2,
-      "item": {
-        "id": "byg:emeraldite_shards"
-      }
+      "item": "byg:emeraldite_shards"
     },
     {
       "chance": 0.25,
-      "item": {
-        "id": "byg:emeraldite_shards"
-      }
+      "item": "byg:emeraldite_shards"
     },
     {
       "chance": 0.75,
@@ -35,9 +31,7 @@
     },
     {
       "chance": 0.125,
-      "item": {
-        "id": "byg:scoria_cobblestone"
-      }
+      "item": "byg:scoria_cobblestone"
     }
   ]
 }

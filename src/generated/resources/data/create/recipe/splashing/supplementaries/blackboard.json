@@ -1,28 +1,22 @@
 {
-  "type": "create:splashing",
-  "ingredients": [
-    {
-      "ingredients": [
-        {
-          "item": "supplementaries:blackboard"
-        }
-      ],
-      "fabric:type": "fabric:any"
-    }
-  ],
-  "results": [
-    {
-      "item": {
-        "id": "supplementaries:blackboard"
-      }
-    }
-  ],
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "supplementaries"
       ]
+    }
+  ],
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "fabric:type": "create:item_id",
+      "item": "supplementaries:blackboard"
+    }
+  ],
+  "results": [
+    {
+      "item": "supplementaries:blackboard"
     }
   ]
 }

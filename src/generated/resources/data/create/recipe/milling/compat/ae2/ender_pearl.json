@@ -16,9 +16,7 @@
   "processing_time": 100,
   "results": [
     {
-      "item": {
-        "id": "ae2:ender_dust"
-      }
+      "item": "ae2:ender_dust"
     }
   ]
 }

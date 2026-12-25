@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "techreborn:lead_nugget"
-      }
+      "item": "techreborn:lead_nugget"
     }
   ]
 }

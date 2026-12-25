@@ -47,7 +47,6 @@ import net.minecraft.world.level.Level;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 
-import io.github.fabricators_of_create.porting_lib.util.NetworkHooks;
 
 public class ScheduleItem extends Item implements MenuProvider, SupportsItemCopying, ExtendedScreenHandlerFactory<RegistryFriendlyByteBuf> {
 

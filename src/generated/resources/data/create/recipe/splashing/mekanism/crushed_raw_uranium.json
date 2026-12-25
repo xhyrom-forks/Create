@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "mekanism:nugget_uranium"
-      }
+      "item": "mekanism:nugget_uranium"
     }
   ]
 }

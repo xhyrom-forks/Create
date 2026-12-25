@@ -47,7 +47,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 
-import io.github.fabricators_of_create.porting_lib.util.NetworkHooks;
 
 public class StockTickerBlock extends HorizontalDirectionalBlock implements IBE<StockTickerBlockEntity>, IWrenchable {
 
@@ -81,7 +80,7 @@ public class StockTickerBlock extends HorizontalDirectionalBlock implements IBE<
 					return ItemInteractionResult.SUCCESS;
 
 				if (!level.isClientSide() && !stbe.receivedPayments.isEmpty()) {
-					try (Transaction t = Transaction.openOuter()) {
+					try (Transaction t = TransferUtil.openTransaction()) {
 						for (StorageView<ItemVariant> view : stbe.receivedPayments.nonEmptyViews()) {
 							ItemVariant resource = view.getResource();
 							long extracted = view.extract(resource, view.getAmount(), t);

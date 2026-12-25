@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "immersiveengineering:nugget_nickel"
-      }
+      "item": "immersiveengineering:nugget_nickel"
     }
   ]
 }

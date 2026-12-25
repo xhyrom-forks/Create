@@ -10,14 +10,13 @@
   "type": "create:splashing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "endergetic:overworld_corrock_crown"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "endergetic:petrified_overworld_corrock_crown"
-      }
+      "item": "endergetic:petrified_overworld_corrock_crown"
     }
   ]
 }

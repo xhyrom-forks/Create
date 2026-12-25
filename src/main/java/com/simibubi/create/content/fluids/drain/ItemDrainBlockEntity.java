@@ -270,7 +270,7 @@ public class ItemDrainBlockEntity extends SmartBlockEntity implements IHaveGoggl
 		Pair<FluidStack, ItemStack> emptyItem = GenericItemEmptying.emptyItem(level, heldItem.stack, true);
 		FluidStack fluidFromItem = emptyItem.getFirst();
 
-		try (Transaction t = Transaction.openOuter()) {
+		try (Transaction t = TransferUtil.openTransaction()) {
 			if (processingTicks > 5) {
 				internalTank.allowInsertion();
 				try (Transaction nested = t.openNested()) {

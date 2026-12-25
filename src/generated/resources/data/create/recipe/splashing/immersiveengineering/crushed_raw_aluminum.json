@@ -16,9 +16,7 @@
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "immersiveengineering:nugget_aluminum"
-      }
+      "item": "immersiveengineering:nugget_aluminum"
     }
   ]
 }

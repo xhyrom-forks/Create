@@ -10,27 +10,22 @@
   "type": "create:crushing",
   "ingredients": [
     {
+      "fabric:type": "create:item_id",
       "item": "aether:zanite_ore"
     }
   ],
   "processing_time": 350,
   "results": [
     {
-      "item": {
-        "id": "aether:zanite_gemstone"
-      }
+      "item": "aether:zanite_gemstone"
     },
     {
       "chance": 0.75,
-      "item": {
-        "id": "aether:zanite_gemstone"
-      }
+      "item": "aether:zanite_gemstone"
     },
     {
       "chance": 0.125,
-      "item": {
-        "id": "aether:holystone"
-      }
+      "item": "aether:holystone"
     },
     {
       "chance": 0.75,

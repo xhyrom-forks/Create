@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "A": {
-      "tag": "c:gold_ingots"
+      "tag": "c:ingots/gold"
     },
     "E": {
       "item": "create:electron_tube"
@@ -20,6 +20,5 @@
   "result": {
     "count": 6,
     "id": "create:controller_rail"
-  },
-  "show_notification": true
+  }
 }

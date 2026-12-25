@@ -15,7 +15,7 @@
     },
     {
       "type": "fluid_stack",
-      "amount": 20250,
+      "amount": 27000,
       "fluid": "minecraft:water"
     }
   ],

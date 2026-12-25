@@ -5,9 +5,9 @@
       "item": "minecraft:sweet_berries"
     },
     {
+      "type": "fluid_stack",
       "amount": 27000,
-      "fluid": "create:chocolate",
-      "type": "fluid_stack"
+      "fluid": "create:chocolate"
     }
   ],
   "results": [

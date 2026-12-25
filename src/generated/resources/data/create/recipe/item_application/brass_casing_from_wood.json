@@ -2,10 +2,10 @@
   "type": "create:item_application",
   "ingredients": [
     {
-      "tag": "c:stripped_woods"
+      "tag": "c:stripped_wood"
     },
     {
-      "tag": "c:ingots/brass"
+      "tag": "c:brass_ingots"
     }
   ],
   "results": [
